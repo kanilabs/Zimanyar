@@ -1,6 +1,6 @@
 {
   "name": "zimanyar",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Offline grammar checker and teacher for Kurdish (Sorani and Kurmanji), for the command line",
   "license": "GPL-3.0-or-later",
   "type": "module",

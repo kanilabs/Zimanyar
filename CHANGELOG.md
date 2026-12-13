@@ -4,11 +4,23 @@ All notable changes to Zimanyar are listed here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [1.2.1] - 2026-12-13
+
+### Fixed
+
+- **deps:** Update minimatch, css-what and four desktop Rust crates (url, form_urlencoded, cookie,
+  serde_json) that had published security advisories
+
 ## [1.2.0] - 2026-11-21
 
 ### Added
 
 - **core:** Follow zimankit 0.5.0
+
+### Fixed
+
+- **release:** Wrap the 1.2.0 Debian changelog line for lintian
+- **release:** Wrap the 1.2.0 desktop changelog line for lintian
 
 ## [1.1.1] - 2026-11-16
 
