@@ -950,6 +950,10 @@ export const CATALOGUE = [
       {
         "wrong": "نان خواردم",
         "right": "نانم خوارد"
+      },
+      {
+        "wrong": "نان خواردوومە",
+        "right": "نانم خواردووە"
       }
     ],
     "lessons": [

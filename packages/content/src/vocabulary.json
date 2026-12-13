@@ -175,7 +175,14 @@
     "کڕۆشتن": ["to gnaw", ""],
     "گواستن": ["to carry, to move", ""],
     "گەستن": ["to bite", ""],
-    "دانان": ["to put down", ""]
+    "دانان": ["to put down", ""],
+    "هەڵستان": ["to stand up, to rise", ""],
+    "هەڵکردن": ["to light, to switch on; to put up with", ""],
+    "هەڵکشان": ["to climb, to rise", ""],
+    "پشکووتن": ["to blossom, to bloom", ""],
+    "چێشتن": ["to taste", ""],
+    "کرۆشتن": ["to gnaw, to crunch", ""],
+    "لێستن": ["to lick", ""]
   },
   "kmr": {
     "kirin": ["to do, to make", ""],
@@ -205,6 +212,7 @@
     "bihîstin": ["to hear", ""],
     "guhertin": ["to change", ""],
     "firotin": ["to sell", ""],
+    "standin": ["to take, to buy", ""],
     "kirîn": ["to buy", ""],
     "şandin": ["to send", ""],
     "gihîştin": ["to arrive, to reach", ""],

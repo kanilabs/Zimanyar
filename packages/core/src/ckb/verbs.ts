@@ -145,10 +145,17 @@ export function makeVerb(
   });
   for (const preverb of preverbs) {
     const base = known.get(core.slice(preverb.length));
-    if (core.startsWith(preverb) && base) return build(base, preverb);
+    if (core.startsWith(preverb) && base) {
+      // لێ+وەرگرتن: the preverbs join (لێوەربگرە), as for a compound.
+      if (base.preverb) {
+        const joined = preverb + base.preverb;
+        return build(base, joined, !preverbs.includes(joined));
+      }
+      return build(base, preverb);
+    }
   }
   const whole = known.get(core);
-  if (suffix && whole) return build(whole, "", false, whole.transitive);
+  if (suffix && whole) return build(whole, whole.preverb, whole.light, whole.transitive);
   // A compound written solid: a non-verbal element and a known verb.
   for (let k = 2; k < core.length - 2; k++) {
     const base = known.get(core.slice(k));
@@ -624,7 +631,11 @@ export function defaultIndex(): FormIndex {
     const core = loadCoreVerbs();
     const known = new Map(core.filter((v) => !v.preverb && !v.suffix).map((v) => [v.infinitive, v]));
     defaultFormIndex = new FormIndex(
-      core.map((v) => makeVerb(v.infinitive, v.transitive, v.present, "core", known) ?? v),
+      core.map((v) => {
+        const built = makeVerb(v.infinitive, v.transitive, v.present, "core", known);
+        // A row that declares its preverb is kept when the base verb is not listed on its own (هەڵ+ستان).
+        return v.preverb && (built === null || built.preverb !== v.preverb) ? v : (built ?? v);
+      }),
     );
   }
   return defaultFormIndex;

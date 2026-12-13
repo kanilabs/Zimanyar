@@ -356,3 +356,21 @@ describe("-art verbs, bêje and pêwistir", () => {
     expect(new kmr.KmrAnalyzer(lexicon).best("pêwistir")?.lemma).toBe("pêwist");
   });
 });
+
+describe("zimankit 0.7.0: the ergativity checker", () => {
+  it("lets the verb agree with the agent before a ku-complement", () => {
+    const record = detectAlignment("Min dîtim ku ew hat.");
+    expect(record).toMatchObject({ agreementOk: true, verbPerson: "1sg" });
+    expect(record.notes[0]).toContain("Thackston §18.5");
+  });
+
+  it("names the direct form of an oblique patient", () => {
+    expect(detectAlignment("Min wan dîtin.").notes[0]).toBe(
+      "'wan' is oblique: the patient of a past transitive verb takes the direct case ('ew')",
+    );
+  });
+
+  it("reads an unknown name before another argument as the agent", () => {
+    expect(detectAlignment("Nermînê pirtûk xwend.")).toMatchObject({ agreementOk: true, verbPerson: "3sg" });
+  });
+});

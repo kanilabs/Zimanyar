@@ -341,6 +341,15 @@
             }
           },
           {
+            "form": "ە",
+            "tag": "E",
+            "after": "Y",
+            "features": {
+              "copula": "3sg|dem",
+              "spelling": "informal"
+            }
+          },
+          {
             "form": "ێ",
             "tag": "VOC",
             "after": "C",
@@ -387,6 +396,30 @@
             "after": "DA",
             "features": {
               "copula": "2pl|3pl"
+            }
+          },
+          {
+            "form": "ن",
+            "tag": "COP.PL",
+            "after": "ADJ",
+            "features": {
+              "copula": "2pl|3pl"
+            }
+          },
+          {
+            "form": "ین",
+            "tag": "COP.1PL",
+            "after": "ADJ",
+            "features": {
+              "copula": "1pl"
+            }
+          },
+          {
+            "form": "یت",
+            "tag": "COP.2SG",
+            "after": "ADJ",
+            "features": {
+              "copula": "2sg"
             }
           }
         ]
