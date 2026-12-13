@@ -183,7 +183,9 @@ def stem(value: str | None) -> str | None:
     return None if value == "\u2014" else value
 
 
-def lexicon_verbs(module, core: list, lemmas: list[dict], skip: frozenset[str] = frozenset()) -> Iterable[dict]:
+def lexicon_verbs(
+    module, core: list, lemmas: list[dict], skip: frozenset[str] = frozenset()
+) -> Iterable[dict]:
     """Paradigms of the most frequent verbs outside the core list, with what built each verb."""
     known = {v.infinitive: v for v in core}
     # As the zimankit builder: the existential هەین, هەن, نین end in ن but are not infinitives.
@@ -261,7 +263,10 @@ def export_ckb(words: list[dict], lemmas: list[dict], rng: random.Random) -> Non
     core = ckb_verbs.load_core_verbs()
     write(
         "ckb_verbs",
-        [*(verb_record(v, ckb_verbs.conjugate) for v in core), *lexicon_verbs(ckb_verbs, core, lemmas, ckb_morphology.existential_person_forms())],
+        [
+            *(verb_record(v, ckb_verbs.conjugate) for v in core),
+            *lexicon_verbs(ckb_verbs, core, lemmas, ckb_morphology.existential_person_forms()),
+        ],
     )
     nouns = [r["lemma"] for r in lemmas if r["upos"] == "NOUN"][: SIZES["nouns"]]
     write("ckb_decline", ({"stem": n, "forms": [list(f) for f in ckb_morphology.decline(n)]} for n in nouns))
