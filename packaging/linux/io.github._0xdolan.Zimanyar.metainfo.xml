@@ -34,6 +34,11 @@
     <binary>zimanyar-desktop</binary>
   </provides>
   <releases>
+    <release version="1.3.0" date="2026-12-13">
+      <description>
+        <p>Update to zimankit 0.7.0: Kurmanji perfect tenses, Sorani person order and preverbs, and new tutorials.</p>
+      </description>
+    </release>
     <release version="1.2.1" date="2026-12-13">
       <description>
         <p>Security update: newer versions of minimatch, css-what and four desktop Rust crates with published advisories.</p>
