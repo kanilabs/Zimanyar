@@ -2,15 +2,20 @@ import {
   CKB_ADDITIVE_TAILS,
   CKB_CLITIC_ADPOSITIONS,
   CKB_CLITICS,
+  CKB_COMMON_ADJECTIVES,
   CKB_DERIV_PREFIXES,
   CKB_DERIVED_TAGS,
   CKB_ENCLITIC_TAGS,
   CKB_FULL_SCORE_WORDS,
   CKB_FUNCTION_WORDS_TSV,
+  CKB_I_STEMS,
   CKB_INTERFIXES,
+  CKB_PERSON_ORDERS,
+  CKB_PLACE_ENDINGS,
   CKB_POS_PRIORITY,
   CKB_PREVERBS,
   CKB_PROCLITICS,
+  CKB_SET2,
   CKB_SLOTS,
   CKB_VOWEL_END,
 } from "../generated/tables.js";
@@ -30,7 +35,7 @@ interface Affix {
   form: string;
   tag: string;
   features: Record<string, string>;
-  after: "C" | "V" | "UU" | "DA" | null;
+  after: "C" | "V" | "UU" | "DA" | "Y" | "ADJ" | null;
   posHint: string | null;
 }
 interface PeeledAffix {
@@ -58,7 +63,34 @@ const derivedTags = new Set<string>(CKB_DERIVED_TAGS);
 const cliticAdpositions: readonly string[] = CKB_CLITIC_ADPOSITIONS;
 const encliticTags = new Set<string>(CKB_ENCLITIC_TAGS);
 const SHORT_DERIVATIONS = new Set(["گەر", "چی", "وان", "ساز", "مەند", "ناک", "خانە"]);
-const SHORT_STEM_TAGS = new Set(["AGENT", "POSSR", "DIM", "SCIENCE"]);
+const SHORT_STEM_TAGS = new Set(["AGENT", "POSSR", "DIM", "SCIENCE", "PLACE"]);
+/**
+ * Nouns whose final ی belongs to the stem: never stem + ezafe or clitic ی (قوتابی هات, not قوتاب+ی).
+ * Their ezafe is written یی: قوتابیی باش. Without a lexicon these must be listed.
+ */
+const I_STEMS = new Set<string>(CKB_I_STEMS);
+/**
+ * Common adjectives, so that a bare modifier after the ezafe is an adjective without a lexicon
+ * (کتێبێکی نوێ, پیاوێکی باش). A word missing here stays a noun modifier: پیاوێکی هەولێر.
+ */
+const COMMON_ADJECTIVES = new Set<string>(CKB_COMMON_ADJECTIVES);
+const PERSON_TAGS = new Set(["1PL", "2PL", "3PL", "1SG", "2SG", "3SG"]);
+const SET2 = CKB_SET2 as Record<string, string>;
+
+/**
+ * The place ending of قوتابخانە, نەخۆشخانە, کوردستان, دارستان, if the stem is long enough: shorter
+ * words ending in ستان are usually plurals or clitics (دۆست+ان, دەس+تان).
+ */
+function placeNoun(stem: string): string | null {
+  for (const [end, size] of CKB_PLACE_ENDINGS as [string, number][]) {
+    if (stem.endsWith(end) && length(stem) >= size) return end;
+  }
+  return null;
+}
+
+/** Which marker comes last when a third person agent and an object ending share a past verb. */
+export type PersonOrder = "both" | "agent_last" | "agent_first" | "agent_last_3sg";
+const PERSON_ORDERS = CKB_PERSON_ORDERS as readonly string[];
 const OPEN_TAGS = new Set(["NISBA", "ABST", "ADVZ", "SCIENCE", "DIM"]);
 const CLOSED_POS = new Set(["PRON", "DET", "NUM"]);
 /** After a verb-internal یش. */
@@ -173,6 +205,8 @@ function peel(word: string, slot: number, segments: PeeledAffix[], out: Candidat
       if (affix.after === "UU" && !stem.endsWith("وو")) continue;
       // ماڵ+دا+م, not سە+دا+م
       if (affix.after === "DA" && (!stem.endsWith("دا") || length(stem) < 5)) continue;
+      if (affix.after === "Y" && !(stem.endsWith("ی") && length(stem) > 3)) continue;
+      if (affix.after === "ADJ" && !COMMON_ADJECTIVES.has(stem)) continue;
       if (affix.after === "C" && endsWithVowel(stem)) continue;
       if (affix.after === "V" && !endsWithVowel(stem)) continue;
       peel(trimEnd(stem, ZWNJ), i + 1, [peeled, ...segments], out);
@@ -180,14 +214,80 @@ function peel(word: string, slot: number, segments: PeeledAffix[], out: Candidat
   }
 }
 
-/** Rank-ordered readings of Central Kurdish tokens: every way of peeling suffixes, then scored. */
+/** Stem, object (P) and agent (A) of a verb whose two markers have a contested order: گرت+م+یان. */
+function markerSegments(word: string, form: VerbForm, object: string): [string, string][] {
+  const order = form.features["order"];
+  const agent = String(form.features["agent"] ?? "None");
+  const base = form.form;
+  const a = SET2[agent] ?? "";
+  if (!order || !a || !word.startsWith(base)) return [[word, "VERB"]];
+  const pTag = `P.${(object.split("|")[0] as string).toUpperCase()}`;
+  const aTag = `A.${agent.toUpperCase()}`;
+  const tail = word.slice(base.length);
+  if (order === "agent_last" && tail.endsWith(a) && tail.length > a.length) {
+    return [
+      [base, "VERB"],
+      [tail.slice(0, -a.length), pTag],
+      [a, aTag],
+    ];
+  }
+  if (order === "agent_first" && tail.startsWith(a) && tail.length > a.length) {
+    return [
+      [base, "VERB"],
+      [a, aTag],
+      [tail.slice(a.length), pTag],
+    ];
+  }
+  if (
+    order === "agent_first" &&
+    a.startsWith("ی") &&
+    base.endsWith("ی") &&
+    tail.startsWith(a.slice(1)) &&
+    tail.length > a.length - 1
+  ) {
+    // One ی written for two: بینی+ان+ین
+    return [
+      [base, "VERB"],
+      [a.slice(1), aTag],
+      [tail.slice(a.length - 1), pTag],
+    ];
+  }
+  if (order === "agent_first" && base.endsWith(a) && tail) {
+    // The agent inside the listed form: گرتم+یان
+    return [
+      [base.slice(0, -a.length), "VERB"],
+      [a, aTag],
+      [tail, pTag],
+    ];
+  }
+  return [[word, "VERB"]];
+}
+
+/**
+ * Rank-ordered readings of Central Kurdish tokens: every way of peeling suffixes, then scored.
+ *
+ * `personOrder` settles a point the sources disagree on: which marker comes last when a third person
+ * agent and an object ending share a past verb with no other host. "agent_last": گرت+م+ی, گرت+م+یان;
+ * "agent_first": گرت+ی+م, گرت+یان+م; "agent_last_3sg" (Wirya Omer Amin, رێزمانی کار): agent last only
+ * for a third person singular agent, agent first otherwise, the object always a set-2 ending; "both"
+ * (the default) accepts every order and ranks agent-last first where one spelling allows both readings.
+ */
 export class CkbAnalyzer {
   private readonly fw = functionWords();
 
   constructor(
     private readonly lexicon: LexiconLike = emptyLexicon,
     private readonly verbs: FormIndex = defaultIndex(),
-  ) {}
+    private readonly personOrder: PersonOrder = "both",
+  ) {
+    if (!PERSON_ORDERS.includes(personOrder)) {
+      throw new RangeError(`personOrder must be one of ${PERSON_ORDERS.join(", ")}, not '${personOrder}'`);
+    }
+  }
+
+  private known(word: string): boolean {
+    return this.lexicon.has(word) || this.fw.has(word) || I_STEMS.has(word);
+  }
 
   /** شەش+ەم, سێ+یەم: a cardinal numeral with the ordinal ending. */
   private ordinal(stem: string): boolean {
@@ -207,6 +307,8 @@ export class CkbAnalyzer {
     if (this.fw.has(stem) && !fullScoreWords.has(stem)) return 4;
     if (this.lexicon.has(stem)) return 5 + Math.log1p(this.lexicon.freq(stem)) / 4;
     if (this.fw.has(stem)) return 4;
+    // قوتابخانە kept whole (not قوتابخ+ان+ە); قوتابی is not قوتاب+ی.
+    if (placeNoun(stem) || I_STEMS.has(stem) || COMMON_ADJECTIVES.has(stem)) return 2;
     const frequency = this.lexicon.freq(stem);
     return -3 + (frequency ? Math.log1p(frequency) / 3 : 0);
   }
@@ -215,7 +317,8 @@ export class CkbAnalyzer {
     const functionWord = this.fw.get(stem);
     // ئەوانە+ی stays a pronoun.
     if (functionWord && CLOSED_POS.has(functionWord[0])) return functionWord[0];
-    const known = new Set(this.lexicon.posOf(stem));
+    const listed = this.lexicon.posOf(stem);
+    const known = new Set(listed.size > 0 ? listed : COMMON_ADJECTIVES.has(stem) ? ["ADJ"] : []);
     // An infinitive with nominal suffixes is a verbal noun.
     if (inflected) known.delete("VERB");
     if (functionWord) known.add(functionWord[0]);
@@ -231,6 +334,12 @@ export class CkbAnalyzer {
       let stem = peeledStem;
       const inLexicon = this.lexicon.has(stem);
       let score = this.stemScore(stem);
+      // قوتابی is a stem: قوتاب+ی is never the reading, not even before a modifier.
+      if (segments[0]?.affix.form === "ی" && I_STEMS.has(`${stem}ی`)) return [];
+      // The unwritten glide (کوردیە) only right on a known ی-word: not بار+زانی+ە, سۆز+ان+ی+ە.
+      if (segments.some(({ affix }, k) => affix.after === "Y" && (k > 0 || !this.known(stem)))) return [];
+      // باش+ن "they are good" takes no preposition: بەتاڵن is بەتاڵ+ن, not بە+تاڵ+ن.
+      if (prefix.length > 0 && segments.some(({ affix }) => affix.after === "ADJ")) return [];
       const features: Record<string, string> = {};
       let posHint: string | null = null;
       let previousSlot: string | null = null;
@@ -276,8 +385,37 @@ export class CkbAnalyzer {
         if (tag === "ORD" && !(affix === segments[0]?.affix && this.ordinal(stem))) score -= 12;
         // A typo for لەگەڵ, not لە+گەل.
         if (tag === "PL.GEL" && this.fw.has(stem)) score -= 6;
+        const next = segments[upTo + 1];
+        if (
+          form === "ان" &&
+          tag === "PL" &&
+          next !== undefined &&
+          PERSON_TAGS.has(next.affix.tag) &&
+          length(stem) >= 2 &&
+          !endsWithVowel(stem) &&
+          !this.fw.has(stem) &&
+          !COMMON_ADJECTIVES.has(stem) &&
+          !this.verbs.verbs.has(`${stem}ان`)
+        ) {
+          // Plural and possessor stack: دۆست+ان+تان, ژن+ان+مان; not on گوزەران, وەرگێڕان, تاڵان, خۆمان, ئەوان.
+          score += 0.1;
+        }
+        // Ranked below a listed or standard reading.
+        if (affix.features["spelling"] === "informal") score -= 1;
         // A listed word stays whole.
-        if (tag === "E" && (this.lexicon.has(word) || this.fw.has(word))) score -= 3;
+        if ((tag === "E" || tag === "PL+E") && (this.lexicon.has(word) || this.fw.has(word))) score -= 3;
+        // مامۆستایەکە reads first as the definite allomorph یەکە.
+        if (tag === "E" && upTo > 0 && segments[upTo - 1]?.affix.form === "یەک") score -= 0.5;
+        if (
+          (form === "ەکە" || form === "ەکان") &&
+          length(stem) > 2 &&
+          stem.endsWith("ی") &&
+          "اۆێوە".includes(stem.at(-2) as string)
+        ) {
+          // Unlisted مامۆستای+ەکە: the glide reading مامۆستا+یەکە comes first; a listed ezafe form (نامەی) loses to نامە+یەکە.
+          if (!this.lexicon.has(stem)) score -= 0.2;
+          else if (this.lexicon.has(stem.slice(0, -1))) score -= 0.5;
+        }
         if (tag.startsWith("VOC")) {
           // Only on a listed word, alone: کچ+ینە, but not شیرینە (listed); ێ stays behind the indefinite.
           if (!inLexicon || segments.length > 1) score -= 12;
@@ -380,6 +518,13 @@ export class CkbAnalyzer {
       segments.length > 0
         ? word.slice(0, word.length - tags.reduce((total, { form }) => total + form.length, 0))
         : stem;
+    const stemSegments: [string, string][] = [[written, "STEM"]];
+    const end = placeNoun(stem);
+    if (end && written === stem) {
+      // قوتاب+خانە, کورد+ستان: a derived place noun, its lemma the whole word.
+      stemSegments.splice(0, 1, [stem.slice(0, -end.length), "STEM"], [end, "PLACE"]);
+      features["derivation"] ??= "place";
+    }
     return {
       surface: prefix.map(([morph]) => morph).join("") + word,
       lemma: stem,
@@ -387,7 +532,7 @@ export class CkbAnalyzer {
       features,
       segments: [
         ...prefix,
-        [written, "STEM"],
+        ...stemSegments,
         ...segments.map(({ affix }): [string, string] => [affix.form, affix.tag]),
       ],
       score: round(score - 0.3 * prefix.length, 3),
@@ -550,11 +695,11 @@ export class CkbAnalyzer {
         }
       }
     }
+    // یان is not an object here: "I caught them" is گرت+م+ن, never گرتمیان (Wirya Omer Amin).
     for (const [end, object] of [
       ["یت", "2sg"],
       ["م", "1sg"],
       ["ین", "1pl"],
-      ["یان", "3pl"],
       ["ن", "2pl|3pl"],
     ] as const) {
       // بینیم+یت, ڕامهێنا+یت. Core verbs only: on guessed ones these match other words (بریتین, بریتانی, درامی).
@@ -606,25 +751,96 @@ export class CkbAnalyzer {
         true,
       );
     }
-    for (const [agent, clitic] of [
-      ["3sg", "ی"],
-      ["3pl", "یان"],
-    ] as const) {
-      // گرت+م+ی, برد+ین+یان
-      if (!word.endsWith(clitic)) continue;
-      const bare = word.slice(0, -clitic.length);
-      for (const [end, object] of [
-        ["مان", "1pl"],
-        ["تان", "2pl"],
+    // A third person agent with an object ending: which comes last is contested (personOrder).
+    const external = (stem: string) =>
+      transitive(stem, true).filter((f) => isPast(f.features) && f.features["agent"] === "external");
+    const order = this.personOrder;
+    if (order !== "agent_first") {
+      // Agent last: گرت+م+ی, برد+ین+یان. Wirya Omer Amin (رێزمانی کار, pp. 22-23) allows it only for a
+      // third person singular agent, and only with a set-2 object ending: نارد+ن+ی, ناسی+ین+ی.
+      const ends: [string, string][] = [
         ["م", "1sg"],
-        ["ت", "2sg"],
-        ["ین", "1pl"],
         ["یت", "2sg"],
-      ] as const) {
-        if (bare.endsWith(end) && length(bare) > length(end) + 1) {
-          for (const f of transitive(bare.slice(0, -end.length), true)) {
-            if (isPast(f.features) && f.features["agent"] === "external") {
-              found.push([{ form: f.form, lemma: f.lemma, features: { ...f.features, agent } }, object]);
+        ["ین", "1pl"],
+        ["ن", "2pl|3pl"],
+      ];
+      // گرتتی: spoken for گرتیتی (spelling=informal); مان, تان are never objects here.
+      if (order !== "agent_last_3sg") ends.push(["ت", "2sg"]);
+      const agents: [string, string][] =
+        order === "agent_last_3sg"
+          ? [["3sg", "ی"]]
+          : [
+              ["3sg", "ی"],
+              ["3pl", "یان"],
+            ];
+      // Longest first, stable for equal lengths.
+      const sorted = ends
+        .map((e, i) => [e, i] as const)
+        .sort(([a, i], [b, j]) => length(b[0]) - length(a[0]) || i - j)
+        .map(([e]) => e);
+      for (const [agent, clitic] of agents) {
+        if (!word.endsWith(clitic)) continue;
+        const bare = word.slice(0, -clitic.length);
+        for (const [end, object] of sorted) {
+          const stem = bare.slice(0, -end.length);
+          if (bare.endsWith(end) && length(stem) >= 2) {
+            // One ی written for two: ناسی+ین+ی is ناسینی.
+            let forms = external(stem);
+            if (forms.length === 0 && end.startsWith("ی")) forms = external(`${stem}ی`);
+            const extra: Features = end === "ت" ? { spelling: "informal" } : {};
+            for (const f of forms) {
+              found.push([
+                {
+                  form: f.form,
+                  lemma: f.lemma,
+                  features: { ...f.features, ...extra, agent, order: "agent_last" },
+                },
+                object,
+              ]);
+            }
+          }
+        }
+      }
+    }
+    if (order !== "agent_last") {
+      // Agent first (Ahmadi 2021, 5.1): گرت+ی+م, گرت+یان+م, برد+یان+ین. ی+ن is left out: گرتین, بینین
+      // are other words far more often than "he caught them".
+      const agents: [string, string, [string, string][]][] = [
+        [
+          "3pl",
+          "یان",
+          [
+            ["م", "1sg"],
+            ["یت", "2sg"],
+            ["ین", "1pl"],
+            ["ن", "2pl|3pl"],
+          ],
+        ],
+      ];
+      if (order !== "agent_last_3sg") {
+        agents.unshift([
+          "3sg",
+          "ی",
+          [
+            ["م", "1sg"],
+            ["یت", "2sg"],
+            ["ین", "1pl"],
+          ],
+        ]);
+      }
+      for (const [agent, clitic, ends] of agents) {
+        for (const [end, object] of ends) {
+          const marker = clitic + end;
+          const stem = word.slice(0, -marker.length);
+          if (word.endsWith(marker) && length(stem) >= 2) {
+            // بینی+یان+ین is written بینییانین, or with one ی (بینیانین, بینییت): restore it.
+            let forms = external(stem);
+            if (forms.length === 0) forms = external(`${stem}ی`);
+            for (const f of forms) {
+              found.push([
+                { form: f.form, lemma: f.lemma, features: { ...f.features, agent, order: "agent_first" } },
+                object,
+              ]);
             }
           }
         }
@@ -810,13 +1026,19 @@ export class CkbAnalyzer {
     };
     if (!listed && !known) {
       for (const [form, object] of this.objectClitic(word)) {
+        const features = withoutPos(form.features);
+        let score = this.verbs.verbs.get(form.lemma)?.source === "core" ? 6 : 4.5;
+        // One spelling, both orders possible: agent-last ranks first.
+        if (features["order"] === "agent_first" && this.personOrder === "both") score -= 0.1;
+        // نارد+ن+ی is far more often the verbal noun ناردن+ی "the sending of": an alternative only.
+        if (object === "2pl|3pl" && features["order"] === "agent_last") score = -4.5;
         out.push({
           surface: word,
           lemma: form.lemma,
           pos: "VERB",
-          features: { ...withoutPos(form.features), object, transitivity: "transitive" },
-          segments: [[word, "VERB"]],
-          score: this.verbs.verbs.get(form.lemma)?.source === "core" ? 6 : 4.5,
+          features: { ...features, object, transitivity: "transitive" },
+          segments: markerSegments(word, form, object),
+          score,
         });
       }
     }

@@ -1,4 +1,5 @@
 import {
+  KMR_COMMON_ADJECTIVES,
   KMR_DECLENSION,
   KMR_DERIVATIONS,
   KMR_FUNCTION_WORDS_TSV,
@@ -27,6 +28,14 @@ const vowels = new Set(KMR_VOWELS);
 const INFLECTIONS = KMR_INFLECTIONS as unknown as Inflection[];
 const DERIVATIONS = KMR_DERIVATIONS as unknown as Derivation[];
 const DECLENSION = KMR_DECLENSION as unknown as Record<Gender, Cell[]>;
+/**
+ * Common adjectives, so that a bare modifier after the ezafe is an adjective without a lexicon
+ * (pirtûka nû, darê mezin). A word missing here stays a noun modifier: pirtûka Ehmed.
+ */
+const COMMON_ADJECTIVES = new Set<string>(KMR_COMMON_ADJECTIVES);
+/** Suffixes that fix the word class: mêr+ane is ADV. */
+const CLASS_TAGS = new Set(["PLACE", "ADVZ", "CMPR", "SUPL"]);
+const DERIV_TAGS = new Set(DERIVATIONS.map(([, tag]) => tag));
 const AMBIGUOUS_INDEFINITE = "INDEF.OBL.M|INDEF.EZ.M";
 const AMBIGUOUS_EZAFE = "EZ.M|OBL.F";
 
@@ -169,6 +178,7 @@ export class KmrAnalyzer {
       const known = new Set(this.lexicon.posOf(stem));
       const functionWord = this.fw.get(stem);
       if (functionWord) known.add(functionWord[0]);
+      if (known.size === 0 && COMMON_ADJECTIVES.has(stem)) known.add("ADJ");
       // An infinitive with a case suffix is a verbal noun.
       if (segments.length > 0) known.delete("VERB");
       const gender = this.lexicon.genderOf(stem);
@@ -184,8 +194,13 @@ export class KmrAnalyzer {
       ) {
         score -= 1;
       }
-      let pos: string =
-        posHint && (known.size === 0 || known.has(posHint))
+      const first = segments[0];
+      // A listed word stays whole: pirtûkxane+ya, not pirtûk+xane+ya.
+      if (first && DERIV_TAGS.has(first[1]) && this.lexicon.has(stem + first[0])) score -= 3;
+      let pos: string = segments.some(([, t]) => CLASS_TAGS.has(t))
+        ? // A class-changing suffix sets the word class (mêr+ane is ADV).
+          (posHint ?? "NOUN")
+        : posHint && (known.size === 0 || known.has(posHint))
           ? posHint
           : (KMR_POS_PRIORITY.find((p) => known.has(p)) ?? posHint ?? "NOUN");
       if (segments.length === 0 && functionWord) {

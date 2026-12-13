@@ -4,12 +4,22 @@ All notable changes to Zimanyar are listed here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [1.3.0] - 2026-12-13
+
+### Added
+
+- **core:** Port the zimankit 0.7.0 engine changes
+- **rules:** Flag the agent clitic on a present perfect after its object
+
+### Documentation
+
+- **content:** Import the zimankit 0.7.0 tutorials
+
 ## [1.2.1] - 2026-12-13
 
 ### Fixed
 
-- **deps:** Update minimatch, css-what and four desktop Rust crates (url, form_urlencoded, cookie,
-  serde_json) that had published security advisories
+- **deps:** Update minimatch, css-what and Rust crates with open advisories
 
 ## [1.2.0] - 2026-11-21
 
