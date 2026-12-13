@@ -24,9 +24,13 @@ overrides:
   # wxt takes eslint only as an optional peer for configs we do not use: we lint with Biome. It brings a
   # minimatch with CVE-2026-118764.
   "wxt>eslint": "-"
-  # typedoc asks for minimatch 10, which has CVE-2026-118764; 11.0.1 and later fix it. minimatch 11 made
-  # matchOne private, so the patch below calls the public match instead.
-  "typedoc>minimatch": ">=11.0.1"
+  # typedoc asks for minimatch 10, which has CVE-2026-118764. minimatch 11.0.3 to 11.0.7 still have
+  # GHSA-cf2h-pxjq-68xw, GHSA-c859-jr93-m5j4 and GHSA-hqmv-qgp3-jx75; 11.0.8 fixes all of them. minimatch 11
+  # made matchOne private, so the patch below calls the public match instead.
+  "typedoc>minimatch": ">=11.0.8"
+  # svgo and css-select pin css-what 7.0.0 and 8.0.0, which have GHSA-2xp8-p559-r942, GHSA-4x64-245j-54h4
+  # and GHSA-9j36-46c5-8qff. Only 8.1.0 fixes them, and its API matches what both use.
+  "css-what": ">=8.1.0"
 
 patchedDependencies:
   typedoc@0.28.20: patches/typedoc@0.28.20.patch
