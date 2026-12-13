@@ -1,0 +1,38 @@
+---
+/** One figure from the Oxford Handbook, shown as the book has it, with its full credit and licence. */
+import { createT, type UiLang } from "@zimanyar/i18n";
+import { HANDBOOK_URL, type HandbookFigure, LICENCES } from "../lib/handbook";
+
+interface Props {
+  figure: HandbookFigure;
+  /** The alternative text, already translated. */
+  alt: string;
+  lang: UiLang;
+  /** Largest width on screen, in CSS pixels. */
+  width?: number;
+}
+
+const { figure, alt, lang, width = 900 } = Astro.props;
+const t = createT(lang);
+---
+
+<figure class="zy-figure not-content" style={`max-width: ${width}px`}>
+  <a href={figure.image.src}>
+    <img
+      alt={alt}
+      decoding="async"
+      height={figure.image.height}
+      loading="lazy"
+      src={figure.image.src}
+      width={figure.image.width}
+    />
+  </a>
+  <figcaption>
+    <span class="zy-cite" dir="ltr" lang="en"
+      ><em>{figure.title}</em>. {figure.credit}. Figure {figure.figure}, p. {figure.page}, of <a href={HANDBOOK_URL}
+        ><em>The Oxford Handbook of Kurdish Linguistics</em></a
+      > (OUP, 2026).</span
+    >
+    <span>{t("handbook.unmodified")} <a dir="ltr" href={LICENCES[figure.licence]}>{figure.licence}</a>.</span>
+  </figcaption>
+</figure>

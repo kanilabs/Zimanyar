@@ -1,7 +1,7 @@
 ---
 import { createT, type UiLang } from "@zimanyar/i18n";
 import SitePage from "../../components/SitePage.astro";
-import { localePaths } from "../../lib/site";
+import { linkTo, localePaths } from "../../lib/site";
 
 export const getStaticPaths = localePaths;
 const lang = Astro.props.lang as UiLang;
@@ -11,7 +11,7 @@ const t = createT(lang);
 <SitePage title={t("about.title")} description={t("about.description")}>
   <p class="zy-lead">{t("about.lead")}</p>
   <h2>{t("about.languageTitle")}</h2>
-  <p>{t("about.languageBody")}</p>
+  <p>{t("about.languageBody")} <a href={linkTo(lang, "varieties/")}>{t("varieties.title")}</a></p>
   <h2>{t("about.engineTitle")}</h2>
   <p>{t("about.engineBody")} <a href="https://github.com/kanilabs/zimankit">zimankit</a></p>
   <h2>{t("about.reviewTitle")}</h2>

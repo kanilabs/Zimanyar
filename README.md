@@ -133,6 +133,14 @@ The lessons Zimanyar links to come from zimankit's two complete courses, each wi
 - [Central Kurdish (Sorani) course](https://github.com/kanilabs/zimankit/tree/main/docs/tutorials/ckb)
 - [Northern Kurdish (Kurmanji) course](https://github.com/kanilabs/zimankit/tree/main/docs/tutorials/kmr)
 
+## Kurdish and its varieties
+
+<p align="center"><img src="assets/maps/kurdish-geographic-overview.jpg" width="720" alt="Map of the Kurdish-speaking areas, coloured by variety: Northern Kurdish (Kurmanji), Central Kurdish (Sorani), Southern Kurdish, Zazaki, Gorani-Hawrami and Laki"></p>
+
+<p align="center"><sub><em>Geographic overview of Kurdish</em>. Map research: Jaffer Sheyholislami and Erik Anonby. Map construction: Adam Stone. © 2024-2026. Figure 1.1, p. 2, of <a href="https://fdslive.oup.com/www.oup.com/academic/pdf/openaccess/9780197788936.pdf"><em>The Oxford Handbook of Kurdish Linguistics</em></a> (OUP, 2026), CC BY 4.0, unmodified.</sub></p>
+
+The Oxford Handbook of Kurdish Linguistics groups Kurdish into six varieties. Zimanyar checks and teaches Kurmanji and Sorani, and recognises Zazaki and Gorani-Hawrami so that it leaves them alone. The website has a [page on the varieties](https://kanilabs.github.io/Zimanyar/varieties/) with the dialect maps from the book, and a [page on how Sorani verbs are built](https://kanilabs.github.io/Zimanyar/sorani-verbs/). The maps and figures keep their own licences; see [assets/maps](assets/maps/README.md) and [assets/figures](assets/figures/README.md).
+
 ## Development
 
 You need Node 22 or newer with pnpm 10, [uv](https://docs.astral.sh/uv/), git and make.
@@ -184,12 +192,13 @@ Zimanyar follows git flow. Work happens on `feature/NAME` branches from `develop
 ## Credits
 
 - Linguistic engine and lessons: [zimankit](https://github.com/kanilabs/zimankit).
+- Maps and figures: *The Oxford Handbook of Kurdish Linguistics* (Oxford University Press, 2026), open access; credits in [assets/maps](assets/maps/README.md) and [assets/figures](assets/figures/README.md).
 - Sibling project: [Roj](https://github.com/kanilabs/roj), the Kurdish solar calendar.
 - Roj emblem: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Roj_emblem.svg), public domain. Story sources: [docs/STORY.md](docs/STORY.md).
 - Fonts under the SIL Open Font License 1.1: [IBM Plex Sans](https://github.com/IBM/plex), [Vazirmatn](https://github.com/rastikerdar/vazirmatn).
 
 ## License
 
-Code: [GPL-3.0-or-later](LICENSE) © 0xdolan. Bundled lexical data: CC BY-SA 4.0, see [NOTICE](NOTICE).
+Code: [GPL-3.0-or-later](LICENSE) © 0xdolan. Bundled lexical data: CC BY-SA 4.0. Handbook maps and figures: CC BY 4.0 and CC BY-NC-ND 4.0. See [NOTICE](NOTICE).
 
 <p align="center"><img src="assets/icons/png/wordmark-light.png" width="360" alt="Zimanyar"></p>

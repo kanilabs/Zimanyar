@@ -11,6 +11,8 @@ const parts = [
   [t("licences.data"), "CC BY-SA 4.0", "https://github.com/kanilabs/Zimanyar/blob/main/packages/data/NOTICE"],
   [t("licences.lessons"), "GPL-3.0-or-later", "https://github.com/kanilabs/zimankit"],
   [t("licences.fonts"), "OFL-1.1", "https://github.com/kanilabs/Zimanyar/blob/main/NOTICE"],
+  [t("licences.maps"), "CC BY 4.0 · CC BY-NC-ND 4.0", "https://github.com/kanilabs/Zimanyar/blob/main/assets/maps/README.md"],
+  [t("licences.figures"), "CC BY-NC-ND 4.0", "https://github.com/kanilabs/Zimanyar/blob/main/assets/figures/README.md"],
 ];
 ---
 
@@ -23,5 +25,6 @@ const parts = [
       {parts.map(([part, licence, href]) => <tr><td>{part}</td><td dir="ltr"><a href={href}>{licence}</a></td></tr>)}
     </tbody>
   </table>
+  <p>{t("licences.handbook")}</p>
   <p>{t("licences.others")} <a href="https://github.com/kanilabs/Zimanyar/blob/main/NOTICE">NOTICE</a></p>
 </SitePage>

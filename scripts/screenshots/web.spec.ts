@@ -29,6 +29,8 @@ const PAGES = [
   "about/",
   "changelog/",
   "licences/",
+  "varieties/",
+  "sorani-verbs/",
 ];
 
 async function setTheme(page: Page, theme: string) {
@@ -381,6 +383,9 @@ test("screenshots of the site", async ({ page }) => {
     ["web-rules", url("en", "rules/"), { width: 1280, height: 900 }],
     ["web-download", url("en", "download/"), { width: 1280, height: 900 }],
     ["web-learn", url("kmr", "learn/"), { width: 1280, height: 900 }],
+    ["web-varieties", url("en", "varieties/"), { width: 1280, height: 900 }],
+    ["web-varieties-ckb", url("ckb", "varieties/"), { width: 1280, height: 900 }],
+    ["web-sorani-verbs", url("en", "sorani-verbs/"), { width: 1280, height: 900 }],
     ["web-home-phone", url("en"), { width: 390, height: 844 }],
     ["web-check-phone", url("ckb", "check/"), { width: 390, height: 844 }],
     ["web-lesson-phone", url("en", "learn/sorani/07-nouns/"), { width: 390, height: 844 }],
