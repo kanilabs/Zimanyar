@@ -1,6 +1,6 @@
 {
   "name": "@zimanyar/core",
-  "version": "1.2.1",
+  "version": "1.3.0",
   "private": true,
   "description": "Kurdish linguistic engine for Zimanyar: a TypeScript port of zimankit",
   "license": "GPL-3.0-or-later",
