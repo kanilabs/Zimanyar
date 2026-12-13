@@ -90,6 +90,16 @@
 سێیەم	ADJ	numtype=ord
 هەیە	VERB	existential=yes|polarity=pos
 نییە	VERB	existential=yes|polarity=neg
+# Existential he- / negative nî- with copular person endings (Oxford Handbook ch03 §3.4.4.1, p. 70).
+# هەم is left out: it is also the conjunction هەم … هەم 'both … and'.
+# نین and هەن serve 1pl, 2pl and 3pl alike, so they carry number=pl and no person.
+هەیت	VERB	existential=yes|polarity=pos|person=2sg
+هەین	VERB	existential=yes|polarity=pos|person=1pl
+هەن	VERB	existential=yes|polarity=pos|number=pl
+نیم	VERB	existential=yes|polarity=neg|person=1sg
+نیت	VERB	existential=yes|polarity=neg|person=2sg
+نین	VERB	existential=yes|polarity=neg|number=pl
+نیە	VERB	existential=yes|polarity=neg
 ی	PART	ezafe=yes
 دا	ADP	adptype=post
 ەوە	ADP	adptype=post

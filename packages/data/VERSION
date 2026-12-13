@@ -1,4 +1,4 @@
-zimankit=0.7.0
-bundle=zimankit-lexicon-0.7.0.tar.zst
-sha256=9de370672deb0312cc4dfa8329af2af088d2fc74dc8c3cf5fb3ed75a7b9a8a9f
-data=2026.12.1
+zimankit=0.7.1
+bundle=zimankit-lexicon-0.7.1.tar.zst
+sha256=fe23adf1d37f7db5eb70b551ff485cfd11d2aed80d6e57ede00d51bd62158633
+data=2026.12.2
