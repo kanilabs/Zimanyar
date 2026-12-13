@@ -214,6 +214,18 @@ describe("identify", () => {
     expect(isLang(kurmanji, "ckb")).toBe(false);
     expect(isLang(kurmanji, "kmr", 1.1)).toBe(false);
   });
+
+  // Oxford Handbook of Kurdish Linguistics ch. 5, p. 153-154: Gorani printed in scholarly transcription.
+  it.each(["pan(ǰ)šama-y ǰimʕa-ya āmā=w kawt-ē řā=w lwɛ=wa pay dagɛ", "ba nāmo ʕalī=ū sārɛ، kuř=ū knāčēwa"])(
+    "does not take transcribed Gorani for Sorani: %s",
+    (text) => {
+      expect(identify(text).lang).toBe("und");
+    },
+  );
+
+  it("knows the Zazaki continuative wo", () => {
+    expect(identify("o na=wo son-o").lang).toBe("zza"); // Oxford Handbook ch. 6, p. 172
+  });
 });
 
 describe("HTML references for invisible characters", () => {

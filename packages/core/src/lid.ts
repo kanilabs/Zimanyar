@@ -43,6 +43,13 @@ const build = (profiles: Readonly<Record<string, RawProfile>>): Profile[] =>
 const ARABIC = build(ARABIC_SCRIPT_PROFILES as Record<string, RawProfile>);
 const LATIN = build(LATIN_SCRIPT_PROFILES as Record<string, RawProfile>);
 
+/**
+ * Letters of scholarly transcription that no practical Kurdish, Zazaki or Turkish orthography uses.
+ * The Oxford Handbook of Kurdish Linguistics prints Gorani only in such transcription (ch. 5, Table 5.1);
+ * without this guard ř scored it as Latin-script Sorani.
+ */
+const TRANSCRIPTION_CHARS = new Set("āēīōūǰʕɛħđɣə");
+
 function score(text: string, tokens: readonly string[], profiles: readonly Profile[]): [LidLang, number][] {
   const total = Math.max(tokens.length, 1);
   const padded = ` ${text} `;
@@ -71,6 +78,12 @@ export function identify(text: string, margin = 0.15, minWords = 3): LidResult {
   const profiles = script === "arabic" ? ARABIC : LATIN;
   const entries = score(script === "latin" ? text.toLowerCase() : text, tokens, profiles);
   const scores = Object.fromEntries(entries);
+  if (script === "latin") {
+    const marked = tokens.filter((token) =>
+      [...token.toLowerCase()].some((c) => TRANSCRIPTION_CHARS.has(c)),
+    ).length;
+    if (marked >= Math.max(2, 0.2 * tokens.length)) return { lang: "und", script, confidence: 0, scores };
+  }
   // A stable sort: languages with equal scores stay in profile order, as in zimankit.
   const ranked = [...entries].sort((a, b) => b[1] - a[1]);
   const [best, top] = ranked[0] as [LidLang, number];
