@@ -4,6 +4,7 @@ export {
   decline,
   endsWithVowel,
   functionWords,
+  type PersonOrder,
   splitDefinite,
   splitEnclitic,
 } from "./morphology.js";

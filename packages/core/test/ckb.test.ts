@@ -429,3 +429,68 @@ describe("zimankit 0.5.0: the rezmanikurdi audit", () => {
     expect(index.lookupSplit(["دەر", "دەچم"])?.[1].lemma).toBe("دەرچوون");
   });
 });
+
+describe("zimankit 0.7.0: two person markers on one verb", () => {
+  const firstVerb = (order: ckb.PersonOrder, word: string) =>
+    new CkbAnalyzer(undefined, undefined, order).analyze(word).find((reading) => reading.pos === "VERB");
+
+  it.each([
+    ["both", "گرتمی", "agent_last", "3sg"],
+    ["both", "گرتیانم", "agent_first", "3pl"],
+    ["both", "گرتمیان", "agent_last", "3pl"],
+    ["agent_last", "گرتمی", "agent_last", "3sg"],
+    ["agent_first", "گرتیانم", "agent_first", "3pl"],
+    ["agent_last_3sg", "گرتمی", "agent_last", "3sg"],
+    ["agent_last_3sg", "گرتیانم", "agent_first", "3pl"],
+  ] as const)("with %s, reads %s as %s", (order, word, expected, agent) => {
+    expect(firstVerb(order, word)?.features).toMatchObject({ order: expected, agent, object: "1sg" });
+  });
+
+  it.each([
+    ["agent_last", "گرتیانم"],
+    ["agent_first", "گرتمی"],
+    ["agent_first", "گرتمیان"],
+    ["agent_last_3sg", "گرتمیان"],
+  ] as const)("with %s, has no verb reading of %s", (order, word) => {
+    expect(firstVerb(order, word)).toBeUndefined();
+  });
+
+  it("segments the stem, the object and the agent", () => {
+    expect(firstVerb("both", "گرتیانم")?.segments).toEqual([
+      ["گرت", "VERB"],
+      ["یان", "A.3PL"],
+      ["م", "P.1SG"],
+    ]);
+  });
+
+  it("refuses an unknown order", () => {
+    expect(() => new CkbAnalyzer(undefined, undefined, "agent" as ckb.PersonOrder)).toThrow(RangeError);
+  });
+});
+
+describe("zimankit 0.7.0: words kept whole without a lexicon", () => {
+  const analyzer = new CkbAnalyzer();
+
+  it("splits a place noun but keeps its lemma", () => {
+    expect(analyzer.best("قوتابخانە")).toMatchObject({
+      lemma: "قوتابخانە",
+      segments: [
+        ["قوتاب", "STEM"],
+        ["خانە", "PLACE"],
+      ],
+      features: { derivation: "place" },
+    });
+  });
+
+  it("keeps the ی of قوتابی in the stem", () => {
+    expect(analyzer.best("قوتابی")?.segments).toEqual([["قوتابی", "STEM"]]);
+  });
+
+  it("reads the copula after a common adjective", () => {
+    expect(analyzer.best("باشن")).toMatchObject({
+      lemma: "باش",
+      pos: "ADJ",
+      features: { copula: "2pl|3pl" },
+    });
+  });
+});

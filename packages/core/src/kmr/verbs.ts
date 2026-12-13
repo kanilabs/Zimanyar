@@ -128,13 +128,14 @@ function presentPrefix(verb: Verb, kind: "ind" | "neg" | "subj" | "negsubj"): st
   }
 }
 
-const PERFECT_AFTER_VOWEL: Record<Person, string> = { "1sg": "me", "2sg": "yî", "3sg": "ye", pl: "ne" };
+const PERFECT_AFTER_VOWEL: Record<Person, string> = { "1sg": "me", "2sg": "ye", "3sg": "ye", pl: "ne" };
 const PERFECT_AFTER_CONSONANT: Record<Person, string> = {
   "1sg": "ime",
-  "2sg": "iyî",
+  "2sg": "iye",
   "3sg": "iye",
   pl: "ine",
 };
+const PAST_SUBJUNCTIVE_ENDING: Record<Person, string> = { "1sg": "im", "2sg": "î", "3sg": "e", pl: "in" };
 
 /** Every single-word form of a verb, with its features, in zimankit's order. */
 export function conjugate(verb: Verb): VerbForm[] {
@@ -165,10 +166,45 @@ export function conjugate(verb: Verb): VerbForm[] {
     emit(`ne${pastForm}`, { tense: "past", aspect: "perfective", ...agrees, polarity: "neg" });
     emit(`di${pastForm}`, { tense: "past", aspect: "progressive", ...agrees });
     emit(`nedi${pastForm}`, { tense: "past", aspect: "progressive", ...agrees, polarity: "neg" });
+    // Present perfect: 2sg is the 3sg form (tu hatiye, tu çûye; Thackston §20, Hînker 2 p.54), with the
+    // longer 2sg variant çûyiye for û-final stems. The shared form comes with 3sg first, then 2sg.
     const perfect = pastFinal ? PERFECT_AFTER_VOWEL : PERFECT_AFTER_CONSONANT;
-    emit(join(past, perfect[p]), { tense: "present_perfect", ...agrees });
+    const perfects: [string, Person][] =
+      p === "2sg"
+        ? []
+        : p === "3sg"
+          ? [
+              [join(past, perfect[p]), "3sg"],
+              [join(past, perfect[p]), "2sg"],
+              ...(past.endsWith("û") ? [[`${past}yiye`, "2sg"] as [string, Person]] : []),
+            ]
+          : [[join(past, perfect[p]), p]];
+    for (const [form, person] of perfects) {
+      const agreesAs = { person, agreement, alignment };
+      emit(form, { tense: "present_perfect", ...agreesAs });
+      emit(`ne${form}`, { tense: "present_perfect", ...agreesAs, polarity: "neg" });
+    }
     const pluperfect = past + (pastFinal ? "bû" : "ibû");
-    emit(pluperfect + ending(pluperfect, p, "past"), { tense: "past_perfect", ...agrees });
+    const pastPerfect = pluperfect + ending(pluperfect, p, "past");
+    emit(pastPerfect, { tense: "past_perfect", ...agrees });
+    emit(`ne${pastPerfect}`, { tense: "past_perfect", ...agrees, polarity: "neg" });
+    // Past subjunctive (Thackston §22): (bi-|ne-) + past + (i)b + subjunctive ending; bi- may be left out.
+    const pastSubjunctive = `${past}${pastFinal ? "" : "i"}b${PAST_SUBJUNCTIVE_ENDING[p]}`;
+    for (const [prefix, negative] of [
+      ...(pre
+        ? [["", false]]
+        : [
+            ["bi", false],
+            ["", false],
+          ]),
+      ["ne", true],
+    ] as [string, boolean][]) {
+      emit(prefix + pastSubjunctive, {
+        tense: "perfect_subj",
+        ...agrees,
+        ...(negative ? { polarity: "neg" } : {}),
+      });
+    }
   }
   const presentFinal = isVowelFinal(pres);
   let imperatives: [string, string][];
