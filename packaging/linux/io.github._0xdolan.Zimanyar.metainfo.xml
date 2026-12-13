@@ -34,6 +34,11 @@
     <binary>zimanyar-desktop</binary>
   </provides>
   <releases>
+    <release version="1.2.1" date="2026-12-13">
+      <description>
+        <p>Security update: newer versions of minimatch, css-what and four desktop Rust crates with published advisories.</p>
+      </description>
+    </release>
     <release version="1.2.0" date="2026-11-21">
       <description>
         <p>Follows zimankit 0.5.0: Sorani vocatives, plurals of ە-final nouns and spelling checks.</p>
