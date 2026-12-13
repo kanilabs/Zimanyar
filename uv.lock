@@ -117,11 +117,11 @@ wheels = [
 
 [[package]]
 name = "zimankit"
-version = "0.5.0"
+version = "0.7.0"
 source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/71/3c/aae14eeccceef23f02c1b08ef9d0d8752b839f1e72dc4141f25ae9764e66/zimankit-0.5.0.tar.gz", hash = "sha256:710fab264b89a33d481c4fb407e111134e0fe1d7f9b613d155ca334979e8e6e8", size = 151447, upload-time = "2026-11-20T07:38:50.783Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/63/72/5f97e7864f2dcbb2c8d88923d7a8327c374bb531b96c281389b5a6185ea5/zimankit-0.7.0.tar.gz", hash = "sha256:6cd9828935a4d4509b4365137e418bc415325ef61784a5777c3b0fd8e35506a6", size = 174638, upload-time = "2026-12-11T06:10:30.915Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/b3/09/231847b903fb122cb51582858c4a16790b4fb2ea505b09d9423e296ddbaa/zimankit-0.5.0-py3-none-any.whl", hash = "sha256:760ce91ff601163ccf4271447b6975b406dc86fe5a0080e2ce3c2f3f11272d9e", size = 139173, upload-time = "2026-11-20T07:38:49.489Z" },
+    { url = "https://files.pythonhosted.org/packages/ad/02/f8700715306373fe00fe792f49cf03d2bf0bec258046c9824c1d0f948d15/zimankit-0.7.0-py3-none-any.whl", hash = "sha256:1ce6b90dc379131de5b431b846847201dbd6e069339a28004cd529c4abe66984", size = 154826, upload-time = "2026-12-11T06:10:29.071Z" },
 ]
 
 [[package]]
@@ -145,7 +145,7 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "pyarrow", specifier = ">=26.0.0" },
-    { name = "zimankit", specifier = "==0.5.0" },
+    { name = "zimankit", specifier = "==0.7.0" },
     { name = "zstandard", specifier = ">=0.25.0" },
 ]
 

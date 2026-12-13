@@ -484,6 +484,18 @@
         "after": "V"
       },
       {
+        "form": "î",
+        "tag": "EZ.M",
+        "features": {
+          "definite": "def",
+          "number": "sg",
+          "ezafe": "yes",
+          "gender": "m",
+          "dialect": "badini"
+        },
+        "after": "C"
+      },
+      {
         "form": "o",
         "tag": "VOC.M",
         "features": {
@@ -554,6 +566,21 @@
         "form": "stan",
         "tag": "PLACE",
         "pos": "NOUN"
+      },
+      {
+        "form": "geh",
+        "tag": "PLACE",
+        "pos": "NOUN"
+      },
+      {
+        "form": "xane",
+        "tag": "PLACE",
+        "pos": "NOUN"
+      },
+      {
+        "form": "ane",
+        "tag": "ADVZ",
+        "pos": "ADV"
       },
       {
         "form": "tir",
@@ -731,11 +758,49 @@
         "alignment": "ergative"
       },
       {
+        "form": "nedîtime",
+        "tense": "present_perfect",
+        "person": "1sg",
+        "polarity": "neg",
+        "agreement": "object",
+        "alignment": "ergative"
+      },
+      {
         "form": "dîtibûm",
         "tense": "past_perfect",
         "person": "1sg",
         "agreement": "object",
         "alignment": "ergative"
+      },
+      {
+        "form": "nedîtibûm",
+        "tense": "past_perfect",
+        "person": "1sg",
+        "polarity": "neg",
+        "agreement": "object",
+        "alignment": "ergative"
+      },
+      {
+        "form": "bidîtibim",
+        "tense": "perfect_subj",
+        "person": "1sg",
+        "agreement": "object",
+        "alignment": "ergative"
+      },
+      {
+        "form": "dîtibim",
+        "tense": "perfect_subj",
+        "person": "1sg",
+        "agreement": "object",
+        "alignment": "ergative"
+      },
+      {
+        "form": "nedîtibim",
+        "tense": "perfect_subj",
+        "person": "1sg",
+        "agreement": "object",
+        "alignment": "ergative",
+        "polarity": "neg"
       },
       {
         "form": "dibînî",
@@ -800,18 +865,41 @@
         "alignment": "ergative"
       },
       {
-        "form": "dîtiyî",
-        "tense": "present_perfect",
-        "person": "2sg",
-        "agreement": "object",
-        "alignment": "ergative"
-      },
-      {
         "form": "dîtibûyî",
         "tense": "past_perfect",
         "person": "2sg",
         "agreement": "object",
         "alignment": "ergative"
+      },
+      {
+        "form": "nedîtibûyî",
+        "tense": "past_perfect",
+        "person": "2sg",
+        "polarity": "neg",
+        "agreement": "object",
+        "alignment": "ergative"
+      },
+      {
+        "form": "bidîtibî",
+        "tense": "perfect_subj",
+        "person": "2sg",
+        "agreement": "object",
+        "alignment": "ergative"
+      },
+      {
+        "form": "dîtibî",
+        "tense": "perfect_subj",
+        "person": "2sg",
+        "agreement": "object",
+        "alignment": "ergative"
+      },
+      {
+        "form": "nedîtibî",
+        "tense": "perfect_subj",
+        "person": "2sg",
+        "agreement": "object",
+        "alignment": "ergative",
+        "polarity": "neg"
       },
       {
         "form": "dibîne",
@@ -883,11 +971,64 @@
         "alignment": "ergative"
       },
       {
+        "form": "nedîtiye",
+        "tense": "present_perfect",
+        "person": "3sg",
+        "polarity": "neg",
+        "agreement": "object",
+        "alignment": "ergative"
+      },
+      {
+        "form": "dîtiye",
+        "tense": "present_perfect",
+        "person": "2sg",
+        "agreement": "object",
+        "alignment": "ergative"
+      },
+      {
+        "form": "nedîtiye",
+        "tense": "present_perfect",
+        "person": "2sg",
+        "polarity": "neg",
+        "agreement": "object",
+        "alignment": "ergative"
+      },
+      {
         "form": "dîtibû",
         "tense": "past_perfect",
         "person": "3sg",
         "agreement": "object",
         "alignment": "ergative"
+      },
+      {
+        "form": "nedîtibû",
+        "tense": "past_perfect",
+        "person": "3sg",
+        "polarity": "neg",
+        "agreement": "object",
+        "alignment": "ergative"
+      },
+      {
+        "form": "bidîtibe",
+        "tense": "perfect_subj",
+        "person": "3sg",
+        "agreement": "object",
+        "alignment": "ergative"
+      },
+      {
+        "form": "dîtibe",
+        "tense": "perfect_subj",
+        "person": "3sg",
+        "agreement": "object",
+        "alignment": "ergative"
+      },
+      {
+        "form": "nedîtibe",
+        "tense": "perfect_subj",
+        "person": "3sg",
+        "agreement": "object",
+        "alignment": "ergative",
+        "polarity": "neg"
       },
       {
         "form": "dibînin",
@@ -959,11 +1100,49 @@
         "alignment": "ergative"
       },
       {
+        "form": "nedîtine",
+        "tense": "present_perfect",
+        "person": "pl",
+        "polarity": "neg",
+        "agreement": "object",
+        "alignment": "ergative"
+      },
+      {
         "form": "dîtibûn",
         "tense": "past_perfect",
         "person": "pl",
         "agreement": "object",
         "alignment": "ergative"
+      },
+      {
+        "form": "nedîtibûn",
+        "tense": "past_perfect",
+        "person": "pl",
+        "polarity": "neg",
+        "agreement": "object",
+        "alignment": "ergative"
+      },
+      {
+        "form": "bidîtibin",
+        "tense": "perfect_subj",
+        "person": "pl",
+        "agreement": "object",
+        "alignment": "ergative"
+      },
+      {
+        "form": "dîtibin",
+        "tense": "perfect_subj",
+        "person": "pl",
+        "agreement": "object",
+        "alignment": "ergative"
+      },
+      {
+        "form": "nedîtibin",
+        "tense": "perfect_subj",
+        "person": "pl",
+        "agreement": "object",
+        "alignment": "ergative",
+        "polarity": "neg"
       },
       {
         "form": "bibîne",

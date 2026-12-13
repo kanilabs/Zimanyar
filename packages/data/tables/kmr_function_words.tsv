@@ -66,11 +66,20 @@ jî	PART	additive=yes
 ne	PART	polarity=neg
 na	PART	polarity=neg
 dê	AUX	tense=fut
+# pronoun + future ê written together (Ibrahim Osman, Rêzimana Kurdî p. 102: Ezê biçim deştê)
+ezê	PRON	person=1sg|case=dir|tense=fut
+tuyê	PRON	person=2sg|case=dir|tense=fut
+ewê	PRON	person=3sg|case=dir|tense=fut
+emê	PRON	person=1pl|case=dir|tense=fut
+hûnê	PRON	person=2pl|case=dir|tense=fut
 ê	AUX	tense=fut
 ma	PART	prontype=int
+gelo	PART	prontype=int
 e	AUX	copula=yes|person=3sg
 ye	AUX	copula=yes|person=3sg
 im	AUX	copula=yes|person=1sg
+î	AUX	copula=yes|person=2sg
+yî	AUX	copula=yes|person=2sg
 in	AUX	copula=yes|person=pl
 heye	VERB	existential=yes|polarity=pos
 tune	VERB	existential=yes|polarity=neg
