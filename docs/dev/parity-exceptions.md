@@ -20,9 +20,7 @@ Spelling suggestions (`suggest`) and completion (`complete`) are new in Zimanyar
 
 Parity means matching these until zimankit changes.
 
-- `DERIVATIONS` in `skills_kmr/morphology.py`: a comment on the previous item swallows `geh`, `xane` and `ane`, so they are not recognised as Kurmanji derivational suffixes.
-- The published lemma table has an em dash as the present stem of `hebûn`, meaning "no such stem". The data scripts treat it as missing.
-- The Kurmanji lexicon holds 70 forms and 4 lemmas in Arabic script, such as `چێشتن`.
+- The Kurmanji lexicon holds 3 lemmas in Arabic script: `تۆراندن`, `چلکاندن` and `چێشتن`.
 
 ## How differences between the languages are handled
 
@@ -45,3 +43,7 @@ zimankit's `identify` is unchanged, and calls *Ez dıçım malê.* Turkish becau
 ## Limitations zimankit 0.3.0 removed
 
 The agent clitic of a noun and light verb on the noun part, the clitic before دە in the progressive of a preverb verb, and both readings of مامۆستایان now come from zimankit itself, and are tested in `packages/core/test/ckb.test.ts`. Choosing between those two readings from the sentence is still open.
+
+## Limitations zimankit 0.7.0 removed
+
+The Kurmanji suffixes `geh`, `xane` and `ane` are recognised again: a comment had swallowed them in `DERIVATIONS`. The lemma table gives `hebûn` the present stem `he` instead of an em dash; the data scripts still read an em dash as "no such stem". Kurmanji forms in Arabic script are gone. The Sorani rule `ckb.verb.agent-misplaced` now also covers the present perfect (نان خواردوومە becomes نانم خواردووە), as zimankit 0.7.0's agreement check does.
