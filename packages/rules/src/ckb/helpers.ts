@@ -85,11 +85,23 @@ export interface ClitickedVerb {
   bare: string;
 }
 
-/** A simple past with the agent's clitic on the verb, such as خواردم, taken apart. */
+/**
+ * A simple past or present perfect with the agent's clitic on the verb, such as خواردم or
+ * خواردوومە, taken apart: the bare form is خوارد or خواردووە.
+ */
 export function agentCliticVerb(word: string, context: RuleContext): ClitickedVerb | null {
   void context;
   for (const form of formsOf(word)) {
     const { agent, aspect, tense, polarity } = form.features;
+    if (tense === "present_perfect" && polarity === undefined && agent !== undefined) {
+      const clitic = CLITIC_OF_PERSON[agent];
+      // خوارد+وو+م+ە, and for the third person singular خوارد+وو+ی+ەتی.
+      const ending = agent === "3sg" ? "یەتی" : `${clitic}ە`;
+      if (clitic === undefined || !word.endsWith(ending)) continue;
+      const bare = `${word.slice(0, -ending.length)}ە`;
+      if (formsOf(bare).some((other) => other.features["agent"] === "external")) return { clitic, bare };
+      continue;
+    }
     if (tense !== "past" || aspect !== "perfective" || polarity !== undefined || agent === undefined)
       continue;
     const clitic = CLITIC_OF_PERSON[agent];

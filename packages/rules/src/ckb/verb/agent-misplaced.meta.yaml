@@ -16,6 +16,7 @@ reason:
 examples:
   - { wrong: "من نان خواردم", right: "من نانم خوارد" }
   - { wrong: "نان خواردم", right: "نانم خوارد" }
+  - { wrong: "نان خواردوومە", right: "نانم خواردووە" }
 lessons:
   - { lang: ckb, lessonId: 22, anchor: "the-hosting-rule" }
   - { lang: ckb, lessonId: 14, anchor: "where-the-clitic-goes" }
