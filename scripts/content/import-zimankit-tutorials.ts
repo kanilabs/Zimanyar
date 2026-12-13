@@ -5,14 +5,13 @@
  *
  *   ZIMANKIT_DIR=../ku/zimankit pnpm exec tsx scripts/content/import-zimankit-tutorials.ts
  */
-import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { basename, dirname, join, posix, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
   type Course,
   nounsOf,
   referenceVerbs,
-  VOCABULARY,
   verbOtherForms,
   verbSections,
   verbSlug,
@@ -209,6 +208,23 @@ export function convertBody(text: string, file: string, lang: Course): string {
   return body.replace(/ZYBLOCK(\d+)ZYEND/g, (_all, index: string) => placeholders[Number(index)] as string);
 }
 
+const SUPPLEMENTS = join(ROOT, "packages/content/supplements");
+
+/** Zimanyar's own additions to a page, kept in packages/content/supplements/<lang>/<page>.mdx so an import keeps them. */
+export function supplementOf(lang: Course, page: string, dir = SUPPLEMENTS): string {
+  const file = join(dir, lang, `${page}.mdx`);
+  return existsSync(file) ? readFileSync(file, "utf8").trim() : "";
+}
+
+/** A supplement goes before the lesson's practice or summary, or at the end when it has neither. */
+export function withSupplement(body: string, supplement: string): string {
+  if (supplement === "") return body;
+  const at = body.search(/^## (?:Practice|Summary)\b/m);
+  return at < 0
+    ? `${body.trimEnd()}\n\n${supplement}`
+    : `${body.slice(0, at)}${supplement}\n\n${body.slice(at)}`;
+}
+
 const titleOf = (text: string): string => withoutDashes(/^# (.+)$/m.exec(text)?.[1] ?? "");
 
 /* v8 ignore start: needs a zimankit checkout */
@@ -216,7 +232,8 @@ function main(): void {
   const zimankit = resolve(ROOT, process.env["ZIMANKIT_DIR"] ?? "../ku/zimankit");
   const tutorials = join(zimankit, "docs/tutorials");
   const out = join(ROOT, "packages/content/lessons");
-  writeVocabulary(tutorials);
+  // The meanings come from this checkout: the bundled vocabulary.json is the one from before the import.
+  const vocabulary = writeVocabulary(tutorials);
   rmSync(out, { recursive: true, force: true });
   const write = (file: string, content: string) => {
     mkdirSync(dirname(join(out, file)), { recursive: true });
@@ -258,7 +275,7 @@ function main(): void {
               `level: ${level}`,
               `rules: ${JSON.stringify(rules)}`,
             ],
-            body: collect(file, text) + checks,
+            body: withSupplement(collect(file, text), supplementOf(lang, basename(name, ".md"))) + checks,
           }),
         );
       }
@@ -273,7 +290,7 @@ function main(): void {
           `description: "A course of 23 lessons in ${COURSE_NAME[lang]}, from the alphabet to the written standard."`,
           `course: ${lang}`,
         ],
-        body: collect("README.md", readme),
+        body: withSupplement(collect("README.md", readme), supplementOf(lang, "index")),
       }),
     );
 
@@ -303,7 +320,7 @@ function main(): void {
     );
 
     const sections = nounsOf(lang).map((noun) => {
-      const [meaning, note] = VOCABULARY[lang][noun] as [string, string];
+      const [meaning, note] = (vocabulary[lang]?.[noun] ?? ["", ""]) as [string, string];
       const heading = `## ${noun}: ${withoutDashes(meaning)}${lang === "kmr" ? ` (${note})` : ""}`;
       return `${heading}\n\n<NounForms lang="${lang}" noun=${quoted(noun)} />`;
     });
@@ -344,7 +361,7 @@ function main(): void {
         verbOtherForms(lang, infinitive).length > 0
           ? [`## Other forms\n\n<VerbOtherForms lang="${lang}" verb=${quoted(infinitive)} />`]
           : [];
-      const meaning = VOCABULARY[lang][infinitive]?.[0] ?? "";
+      const meaning = vocabulary[lang]?.[infinitive]?.[0] ?? "";
       write(
         `${lang}/verbs/${verbSlug(lang, infinitive)}.mdx`,
         renderPage(
@@ -374,8 +391,8 @@ function main(): void {
   console.log(`wrote ${relative(ROOT, out)}: ${fixtures.ckb.length + fixtures.kmr.length} generated blocks`);
 }
 
-/** The vocabulary first, as the tables above read it. */
-export function writeVocabulary(tutorials: string): void {
+/** Write the vocabulary the tables read, and return it for the pages written in the same run. */
+export function writeVocabulary(tutorials: string): Record<string, Record<string, [string, string]>> {
   const out: Record<string, Record<string, [string, string]>> = {};
   for (const lang of ["ckb", "kmr"]) {
     const entries: Record<string, [string, string]> = {};
@@ -387,6 +404,7 @@ export function writeVocabulary(tutorials: string): void {
     out[lang] = entries;
   }
   writeFileSync(join(ROOT, "packages/content/src/vocabulary.json"), `${JSON.stringify(out, null, 1)}\n`);
+  return out;
 }
 
 if (process.argv[1] !== undefined && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
