@@ -26,8 +26,12 @@ version in `packages/data/VERSION` is separate and changes only with the lexicon
    against `SHA256SUMS` and their attestations, signs `SHA256SUMS` with the maintainer's key as
    `SHA256SUMS.sig`, uploads it and publishes the release.
 8. **Back into `develop`.** `develop` is protected, so open a pull request from `main` into
-   `develop` (`gh pr create --base develop --head main`) and merge it with a merge commit when
-   the checks are green. The merge into `main` has already deployed the website (`pages.yml`).
+   `develop` (`gh pr create --base develop --head main`) and merge it with **Rebase and merge**
+   when the checks are green (`gh pr merge --rebase`), never with a merge commit. When `develop`
+   has nothing that `main` lacks, rebasing just moves `develop` up to `main`'s commit, so neither
+   branch is ahead and GitHub shows no "compare & pull request" banner. A merge commit would put
+   `develop` one commit ahead of `main` after every release. The merge into `main` has already
+   deployed the website (`pages.yml`).
 9. **Stores.** Publishing the release starts `.github/workflows/stores.yml`, which checks the
    Chrome zip, the Firefox xpi and the source zip against `SHA256SUMS` and their attestations and
    submits them to the Chrome Web Store and AMO for review; a store without credentials is skipped
@@ -66,7 +70,7 @@ Check a download with `sha256sum --check --ignore-missing SHA256SUMS`,
 Branch `hotfix/X.Y.Z` from `main`, fix, set the version with
 `pnpm exec tsx scripts/release/bump-version.ts X.Y.Z "One sentence."`, write the changelog with
 `uv run git-cliff --tag vX.Y.Z -o CHANGELOG.md`, open a pull request into `main` and continue at
-step 5. Merge `main` into `develop` afterwards.
+step 5. Merge `main` into `develop` afterwards with **Rebase and merge**, as in step 8.
 
 ## Never
 
