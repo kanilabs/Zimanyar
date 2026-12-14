@@ -31,6 +31,21 @@ function replaceOnce(text: string, pattern: RegExp, version: string, file: strin
   return text.replace(pattern, (_match, before: string, after: string) => `${before}${version}${after}`);
 }
 
+/** A Debian changelog bullet wrapped at 80 columns, as lintian asks. */
+export function debianBullet(note: string): string[] {
+  const lines: string[] = [];
+  let line = "  *";
+  for (const word of note.split(/\s+/).filter(Boolean)) {
+    if (line.trim() !== "*" && line.length + 1 + word.length > 80) {
+      lines.push(line);
+      line = "   ";
+    }
+    line += ` ${word}`;
+  }
+  lines.push(line);
+  return lines;
+}
+
 function debianChangelog(text: string, release: Release, file: string): string {
   const head = /^(\S+) \(([^)]+)\)/.exec(text);
   if (head === null) throw new Error(`${file}: no changelog entry found`);
@@ -38,7 +53,7 @@ function debianChangelog(text: string, release: Release, file: string): string {
   const entry = [
     `${head[1]} (${release.version}) unstable; urgency=medium`,
     "",
-    `  * ${release.note}`,
+    ...debianBullet(release.note),
     "",
     ` -- ${MAINTAINER}  ${debianDate(release.date)}`,
     "",

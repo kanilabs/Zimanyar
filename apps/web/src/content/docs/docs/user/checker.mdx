@@ -20,6 +20,21 @@ Type or paste into the text field. Underlines appear as you write, and their sha
 
 The language is detected for each paragraph. Choose **Sorani** or **Kurmanji** to fix it to one.
 
+## Language detection
+
+Each paragraph is checked only when it is detected as Sorani or Kurmanji. The detector follows the six varieties of the *Oxford Handbook of Kurdish Linguistics* (2026); [Kurdish and its varieties](../../../varieties/) has the book's maps and speaker estimates.
+
+| text | detected as | checked |
+|---|---|---|
+| Sorani in Arabic script | Sorani (`ckb`) | yes |
+| Kurmanji in Latin script | Kurmanji (`kmr`) | yes |
+| Zazaki, such as *o na=wo son-o* or a text with *çita*, *jew*, *hawt* | Zazaki (`zza`) | no |
+| Gorani-Hawrami in Arabic script, with ۋ, ۊ or the present مە…ۆنە | Gorani (`hac`) | no |
+| scholarly transcription, with letters such as ā ē ī ǰ ʕ ɛ ħ ɣ ə in a fifth of the words (two at least) | unknown (`und`) | no |
+| Persian, Arabic, Turkish or English | that language | no |
+
+Southern Kurdish and Laki have no profile yet, so a paragraph in them may still be taken for Sorani. Choose a language by hand to check such text anyway, or leave it unchecked.
+
 ## Fixing
 
 Select an underlined word or a line in the list of findings to see what is wrong, why, and how to fix it. Press a suggestion to apply it, and undo with Ctrl+Z as with any typing.

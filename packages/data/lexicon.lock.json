@@ -1,16 +1,16 @@
 {
-  "zimankit": "0.7.0",
-  "data": "2026.12.1",
+  "zimankit": "0.7.1",
+  "data": "2026.12.2",
   "ckb": {
-    "forms": 374478,
-    "lemmas": 95169,
-    "bytes": 5354579,
-    "sha256": "991a7d1fd4140348c1ecced7bb1c9e7bbb3f51d71d85a2ad72697b5b8ec46dee"
+    "forms": 374490,
+    "lemmas": 95167,
+    "bytes": 5355257,
+    "sha256": "f74ee2f3d73a59240aa95be19ae270a730f74aa595f840726814abc647ce3dc5"
   },
   "kmr": {
     "forms": 507034,
     "lemmas": 122023,
     "bytes": 7166156,
-    "sha256": "ba3818e947788a9d201789c328615587f3e5dff3ea61f61d53907c2c8205195e"
+    "sha256": "5d8a3903731e0c8edf2d028ad6fd0a880a915ae125b64d21c5c64d4dd5d65fb9"
   }
 }

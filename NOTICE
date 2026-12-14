@@ -10,3 +10,13 @@ https://creativecommons.org/licenses/by-sa/4.0/legalcode
 The data is distributed as separate files beside the program: the compiled lexicons, and
 the fixtures, tables and rules in packages/data/. packages/data/NOTICE has its full notice.
 Zimanyar compiles the lexicon into its own format and keeps only the columns it needs.
+
+The maps in assets/maps/ and the figures in assets/figures/ are from The Oxford Handbook
+of Kurdish Linguistics, edited by J. Sheyholislami, G. Haig, H. Khezri, S. Akin and
+E. Öpengin (Oxford University Press, 2026), open access:
+https://fdslive.oup.com/www.oup.com/academic/pdf/openaccess/9780197788936.pdf
+They are not under the GPL. Figure 1.1 is under CC BY 4.0; the others are under
+CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) and are shared
+unmodified, with credit, and not for commercial purposes. They are shown on the website
+only, not in the extensions, the desktop app, the command-line tool or the data package.
+Each folder's README.md gives the credit and licence of every image.
