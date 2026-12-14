@@ -34,6 +34,11 @@
     <binary>zimanyar-desktop</binary>
   </provides>
   <releases>
+    <release version="1.4.0" date="2026-12-14">
+      <description>
+        <p>Updates to zimankit 0.7.1 and adds pages on the Kurdish varieties and on how Sorani verbs are built.</p>
+      </description>
+    </release>
     <release version="1.3.0" date="2026-12-13">
       <description>
         <p>Update to zimankit 0.7.0: Kurmanji perfect tenses, Sorani person order and preverbs, and new tutorials.</p>

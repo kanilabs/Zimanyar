@@ -4,6 +4,20 @@ All notable changes to Zimanyar are listed here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [1.4.0] - 2026-12-14
+
+### Added
+
+- **core:** Port the zimankit 0.7.1 engine changes: Sorani existential person forms (نیم, نیت, نین, هەیت, هەین, هەن) are analysed as verbs when they stand alone, Kurmanji IPA reads the dotted letters ṛ ḷ ṭ ṣ ẓ, and language detection returns "undetermined" for scholarly transcription and knows more Zazaki words
+- **data:** Update the lexicon to zimankit 0.7.1 (data 2026.12.2), with the new Sorani verbs سەرکەوتن and هەڵکەوتن
+- **web:** Add Kurdish varieties and Sorani verb pages with the maps and figures of The Oxford Handbook of Kurdish Linguistics
+- **content:** Add lesson supplements for the zimankit 0.7.1 changes, and give verbs new in a zimankit release their meaning in the title
+
+### Documentation
+
+- **content:** Import the zimankit 0.7.1 tutorials
+- Add contribution rules for figures and lesson supplements
+
 ## [1.3.0] - 2026-12-13
 
 ### Added
