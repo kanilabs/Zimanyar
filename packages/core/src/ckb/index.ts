@@ -3,6 +3,7 @@ export {
   CkbAnalyzer,
   decline,
   endsWithVowel,
+  existentialPersonForms,
   functionWords,
   type PersonOrder,
   splitDefinite,

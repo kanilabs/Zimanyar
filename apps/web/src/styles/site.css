@@ -236,6 +236,38 @@ a.zy-button-quiet {
   height: auto;
 }
 
+.zy-figure {
+  margin: 1.5rem auto;
+}
+
+.zy-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.zy-figure figcaption > span {
+  display: block;
+}
+
+.zy-figure .zy-cite {
+  text-align: start;
+  unicode-bidi: isolate;
+}
+
+.zy-figure figcaption {
+  margin-block-start: 0.5rem;
+  color: var(--muted-foreground);
+  font-size: var(--sl-text-sm);
+}
+
+.zy-scroll {
+  overflow-x: auto;
+}
+
 .zy-status {
   display: inline-block;
   font-size: 0.8125rem;

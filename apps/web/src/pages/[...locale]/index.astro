@@ -4,8 +4,10 @@ import { createT, type UiLang } from "@zimanyar/i18n";
 import shotChecker from "../../../../../assets/screenshots/editor-autocomplete.png";
 import shotCard from "../../../../../assets/screenshots/editor-ckb-light.png";
 import shotPanel from "../../../../../assets/screenshots/ui-en-light.png";
+import HandbookFigure from "../../components/HandbookFigure.astro";
 import SitePage from "../../components/SitePage.astro";
 import CheckerApp from "../../islands/CheckerApp";
+import { FIGURES } from "../../lib/handbook";
 import { linkTo, localePaths } from "../../lib/site";
 
 export const getStaticPaths = localePaths;
@@ -51,6 +53,13 @@ const faq = [
   <h2>{t("home.featuresTitle")}</h2>
   <div class="zy-cards not-content">
     {features.map(([title, text]) => <div class="zy-card"><h3>{title}</h3><p>{text}</p></div>)}
+  </div>
+
+  <h2>{t("home.varietiesTitle")}</h2>
+  <p>{t("home.varietiesText")}</p>
+  <HandbookFigure alt={t("varieties.alt.overview")} figure={FIGURES.overview} lang={lang} width={1100} />
+  <div class="zy-actions not-content">
+    <a class="zy-button zy-button-quiet" href={linkTo(lang, "varieties/")}>{t("home.varietiesLink")}</a>
   </div>
 
   <h2>{t("home.shotsTitle")}</h2>

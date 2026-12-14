@@ -28,6 +28,8 @@ Shellcheck, actionlint, ruff and git-cliff come from the uv dev group, so you do
 10. **Private by design.** No network requests from the checker, the extension or the desktop app.
 11. **Screenshots.** When a change alters anything a screenshot shows, run `make screenshots`, look at every changed image and commit them with the change. Never use your own browser profile for this.
 12. **Rules need evidence.** A new checking rule needs metadata in three languages, at least 20 tests, two wrong and right examples, a lesson link and gold corpus entries.
+13. **Figures from other works.** Maps and figures, such as those from *The Oxford Handbook of Kurdish Linguistics* in `assets/maps/` and `assets/figures/`, are used unmodified, with their credit and licence in the folder's README and under the image, and on the website only. `scripts/test/handbook-images.test.ts` checks it.
+14. **Lessons.** `packages/content/lessons` is generated from zimankit's tutorials by `make lessons`. Do not edit it by hand: Zimanyar's own additions go in [packages/content/supplements](packages/content/supplements/README.md), and every new example must pass the checker.
 
 ## Pull requests
 

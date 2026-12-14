@@ -112,6 +112,21 @@ export function functionWords(): ReturnType<typeof parseFunctionWords> {
 }
 
 /**
+ * هەیە and نییە are the existential in running text. Its person forms (هەن, نیم, نیە …) are a verb only
+ * standing alone: هەنێک, نیەکان and بە+هەن are read as if the person forms were not listed.
+ */
+const BASE_EXISTENTIALS = new Set(["هەیە", "نییە"]);
+
+/** هەیت, هەین, هەن, نیم, نیت, نین, نیە: a verb only standing alone, and never an infinitive. */
+export function existentialPersonForms(): ReadonlySet<string> {
+  const out = new Set<string>();
+  for (const [word, [, features]] of functionWords()) {
+    if (features["existential"] === "yes" && !BASE_EXISTENTIALS.has(word)) out.add(word);
+  }
+  return out;
+}
+
+/**
  * Phonological, not orthographic: a final و or ی after a vowel letter is a glide. پیاو and چای end
  * in consonants, while کوردی and دوو end in vowels.
  */
@@ -273,7 +288,9 @@ function markerSegments(word: string, form: VerbForm, object: string): [string, 
  * (the default) accepts every order and ranks agent-last first where one spelling allows both readings.
  */
 export class CkbAnalyzer {
-  private readonly fw = functionWords();
+  // A private copy: withoutFunctionWord takes an entry out for a moment.
+  private readonly fw = new Map(functionWords());
+  private readonly bareFw = existentialPersonForms();
 
   constructor(
     private readonly lexicon: LexiconLike = emptyLexicon,
@@ -330,7 +347,32 @@ export class CkbAnalyzer {
   private nominal(word: string, prefix: [string, string][]): Analysis[] {
     const candidates: Candidate[] = [];
     peel(word, 0, [], candidates);
-    return candidates.flatMap(([peeledStem, segments]) => {
+    return candidates.flatMap(([stem, segments]) => {
+      if (this.bareFw.has(stem) && (segments.length > 0 || prefix.length > 0)) {
+        return this.withoutFunctionWord(stem, () => this.nominalOne(word, prefix, stem, segments));
+      }
+      return this.nominalOne(word, prefix, stem, segments);
+    });
+  }
+
+  /** Runs fn with stem not listed as a function word. */
+  private withoutFunctionWord<T>(stem: string, fn: () => T): T {
+    const entry = this.fw.get(stem);
+    this.fw.delete(stem);
+    try {
+      return fn();
+    } finally {
+      if (entry) this.fw.set(stem, entry);
+    }
+  }
+
+  private nominalOne(
+    word: string,
+    prefix: [string, string][],
+    peeledStem: string,
+    segments: Candidate[1],
+  ): Analysis[] {
+    {
       let stem = peeledStem;
       const inLexicon = this.lexicon.has(stem);
       let score = this.stemScore(stem);
@@ -469,7 +511,7 @@ export class CkbAnalyzer {
       }
       results.push(this.nominalResult(word, prefix, stem, segments, features, posHint, score));
       return results;
-    });
+    }
   }
 
   /**

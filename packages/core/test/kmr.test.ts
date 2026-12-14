@@ -56,6 +56,18 @@ describe("orthography, from the rule catalogue", () => {
 });
 
 describe("phonology", () => {
+  // Oxford Handbook of Kurdish Linguistics ch. 8, p. 229-234: dark ṛ is the trill like rr, dark ḷ is ɫ,
+  // and ṭ ṣ ẓ are emphatic, pharyngealised only in narrow mode.
+  it.each([
+    ["kiṛî", "kɪriː", "kʰɪriː"],
+    ["keṛ", "kɛr", "kʰɛr"],
+    ["zeḷam", "zɛɫaːm", "zɛɫaːm"],
+    ["ṭarî", "taːɾiː", "tˤaːɾiː"],
+  ])("reads the dotted transcription letters in %s", (word, broad, narrow) => {
+    expect(toIpa(word)).toBe(broad);
+    expect(toIpa(word, { narrow: true })).toBe(narrow);
+  });
+
   it("reads the digraphs and the rhotics", () => {
     expect(toIpa("xwe")).toBe("xʷɛ");
     expect(toIpa("rojn")).toMatch(/^r/);

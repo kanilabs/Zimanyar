@@ -1,0 +1,51 @@
+---
+import { VerbTable } from "@zimanyar/content/components";
+import { lessonPath } from "@zimanyar/content/lesson-slugs";
+import { createT, type UiLang } from "@zimanyar/i18n";
+import HandbookFigure from "../../components/HandbookFigure.astro";
+import SitePage from "../../components/SitePage.astro";
+import { FIGURES } from "../../lib/handbook";
+import { linkTo, localePaths } from "../../lib/site";
+
+export const getStaticPaths = localePaths;
+const lang = Astro.props.lang as UiLang;
+const t = createT(lang);
+const lessons = [
+  [14, t("soraniVerbs.lesson14")],
+  [18, t("soraniVerbs.lesson18")],
+  [19, t("soraniVerbs.lesson19")],
+  [20, t("soraniVerbs.lesson20")],
+] as const;
+---
+
+<SitePage title={t("soraniVerbs.title")} description={t("soraniVerbs.description")}>
+  <p class="zy-lead">{t("soraniVerbs.lead")}</p>
+  {lang !== "en" && <p>{t("learn.englishNote")}</p>}
+
+  <h2>{t("soraniVerbs.morphemesTitle")}</h2>
+  <p>{t("soraniVerbs.morphemesText")}</p>
+  <HandbookFigure alt={t("soraniVerbs.alt.morphemes")} figure={FIGURES.boundMorphemes} lang={lang} width={900} />
+
+  <h2>{t("soraniVerbs.treesTitle")}</h2>
+  <p>{t("soraniVerbs.treesText")}</p>
+  <HandbookFigure alt={t("soraniVerbs.alt.trees")} figure={FIGURES.rootTrees} lang={lang} width={1000} />
+    <VerbTable lang="ckb" verb="کردن" cells="past,present" />
+    <VerbTable lang="ckb" verb="هەڵکردن" cells="past,present" noCaption />
+    <VerbTable lang="ckb" verb="کردنەوە" cells="past,present" noCaption />
+
+  <h2>{t("soraniVerbs.paradigmsTitle")}</h2>
+  <p>{t("soraniVerbs.paradigmsText")}</p>
+  <HandbookFigure alt={t("soraniVerbs.alt.paradigms")} figure={FIGURES.verbParadigms} lang={lang} width={640} />
+
+  <h2>{t("soraniVerbs.newTitle")}</h2>
+  <p>{t("soraniVerbs.newText")}</p>
+    <VerbTable lang="ckb" verb="سەرکەوتن" cells="past,present" />
+    <VerbTable lang="ckb" verb="هەڵکەوتن" cells="past,present" noCaption />
+
+  <h2>{t("soraniVerbs.lessonsTitle")}</h2>
+  <ul>
+    {lessons.map(([n, label]) => <li><a href={linkTo(lang, lessonPath("ckb", n))}>{label}</a></li>)}
+    <li><a href={linkTo(lang, "learn/sorani/verbs/")}>{t("nav.verbs")}</a></li>
+    <li><a href={linkTo(lang, "varieties/")}>{t("varieties.title")}</a></li>
+  </ul>
+</SitePage>

@@ -494,3 +494,51 @@ describe("zimankit 0.7.0: words kept whole without a lexicon", () => {
     });
   });
 });
+
+// Oxford Handbook of Kurdish Linguistics ch. 3 §3.4.4.1, p. 70: he- and nî- take the copular endings.
+describe("existential person forms", () => {
+  it.each([
+    ["نیم", { polarity: "neg", person: "1sg" }],
+    ["نیت", { polarity: "neg", person: "2sg" }],
+    ["نین", { polarity: "neg", number: "pl" }],
+    ["نیە", { polarity: "neg" }],
+    ["هەین", { polarity: "pos", person: "1pl" }],
+    ["هەن", { polarity: "pos", number: "pl" }],
+  ])("reads %s as the existential", (word, features) => {
+    const best = new ckb.CkbAnalyzer(new SimpleLexicon()).best(word);
+    expect(best?.pos).toBe("VERB");
+    expect(best?.features).toMatchObject({ existential: "yes", ...features });
+  });
+
+  it.each(["هەنێک", "هەنێکیان", "نیەکان", "هەیتێکی", "بەهەن", "هەینیان"])(
+    "does not read %s, with a suffix or a preposition, as the existential",
+    (word) => {
+      const lexicon = new SimpleLexicon();
+      lexicon.add("هەن", "ADV", null, 50);
+      lexicon.add("نیە", "ADJ", null, 50);
+      expect(new ckb.CkbAnalyzer(lexicon).analyze(word).every((reading) => reading.pos !== "VERB")).toBe(
+        true,
+      );
+    },
+  );
+
+  it("lists هەم nowhere, as it is also the conjunction هەم … هەم", () => {
+    expect(ckb.existentialPersonForms().has("هەم")).toBe(false);
+    expect([...ckb.existentialPersonForms()].sort()).toEqual(
+      ["نیت", "نیم", "نین", "نیە", "هەن", "هەیت", "هەین"].sort(),
+    );
+  });
+});
+
+// Oxford Handbook ch. 11, Rule 4 (p. 318) and Table 11.11 (p. 322).
+describe("preverb verbs on کەوتن", () => {
+  it.each([
+    ["سەرکەوتم", "سەرکەوتن", "past"],
+    ["سەردەکەوین", "سەرکەوتن", "present"],
+    ["هەڵکەوت", "هەڵکەوتن", "past"],
+  ])("reads %s as %s, %s", (word, lemma, tense) => {
+    const best = new ckb.CkbAnalyzer(new SimpleLexicon()).best(word);
+    expect(best).toMatchObject({ pos: "VERB", lemma });
+    expect(best?.features["tense"]).toBe(tense);
+  });
+});

@@ -1,0 +1,94 @@
+---
+import { createT, type UiLang } from "@zimanyar/i18n";
+import HandbookFigure from "../../components/HandbookFigure.astro";
+import SitePage from "../../components/SitePage.astro";
+import { FIGURES, HANDBOOK_URL } from "../../lib/handbook";
+import { linkTo, localePaths } from "../../lib/site";
+
+export const getStaticPaths = localePaths;
+const lang = Astro.props.lang as UiLang;
+const t = createT(lang);
+const rows = [
+  [t("varieties.kmr.name"), t("varieties.kmr.speakers"), t("varieties.kmr.areas"), t("varieties.kmr.status")],
+  [t("varieties.ckb.name"), t("varieties.ckb.speakers"), t("varieties.ckb.areas"), t("varieties.ckb.status")],
+  [t("varieties.sdh.name"), t("varieties.sdh.speakers"), t("varieties.sdh.areas"), t("varieties.sdh.status")],
+  [t("varieties.zza.name"), t("varieties.zza.speakers"), t("varieties.zza.areas"), t("varieties.zza.status")],
+  [t("varieties.lki.name"), t("varieties.lki.speakers"), t("varieties.lki.areas"), t("varieties.lki.status")],
+  [t("varieties.hac.name"), t("varieties.hac.speakers"), t("varieties.hac.areas"), t("varieties.hac.status")],
+];
+const sections = [
+  {
+    id: "kmr",
+    name: t("varieties.kmr.name"),
+    text: t("varieties.kmr.text"),
+    alt: t("varieties.alt.kmr"),
+    figure: FIGURES.kmr,
+    course: { href: linkTo(lang, "learn/kurmanji/"), label: t("learn.kmrName") },
+  },
+  {
+    id: "ckb",
+    name: t("varieties.ckb.name"),
+    text: t("varieties.ckb.text"),
+    alt: t("varieties.alt.ckb"),
+    figure: FIGURES.ckb,
+    course: { href: linkTo(lang, "learn/sorani/"), label: t("learn.ckbName") },
+  },
+  { id: "sdh", name: t("varieties.sdh.name"), text: t("varieties.sdh.text"), alt: t("varieties.alt.sdh"), figure: FIGURES.sdh },
+  { id: "zza", name: t("varieties.zza.name"), text: t("varieties.zza.text"), alt: t("varieties.alt.zza"), figure: FIGURES.zza },
+  { id: "lki", name: t("varieties.lki.name"), text: t("varieties.lki.text"), alt: t("varieties.alt.lki"), figure: FIGURES.lki },
+];
+---
+
+<SitePage title={t("varieties.title")} description={t("varieties.description")}>
+  <p class="zy-lead">{t("varieties.lead")}</p>
+
+  <HandbookFigure alt={t("varieties.alt.overview")} figure={FIGURES.overview} lang={lang} width={1100} />
+
+  <h2>{t("varieties.tableTitle")}</h2>
+  <div class="zy-scroll" role="region" aria-label={t("varieties.tableTitle")} tabindex="0">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">{t("varieties.col.variety")}</th>
+          <th scope="col">{t("varieties.col.speakers")}</th>
+          <th scope="col">{t("varieties.col.areas")}</th>
+          <th scope="col">{t("varieties.col.zimanyar")}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map(([name, speakers, areas, status]) => <tr><th scope="row">{name}</th><td>{speakers}</td><td>{areas}</td><td>{status}</td></tr>)}
+      </tbody>
+    </table>
+  </div>
+  <p>{t("varieties.notes")}</p>
+  <p>{t("varieties.scripts")}</p>
+
+  {
+    sections.map((section) => (
+      <section>
+        <h2 id={section.id}>{section.name}</h2>
+        <p>{section.text}</p>
+        <HandbookFigure alt={section.alt} figure={section.figure} lang={lang} width={760} />
+        {section.course && (
+          <p>
+            <a href={section.course.href}>{section.course.label}</a>
+          </p>
+        )}
+      </section>
+    ))
+  }
+
+  <h2 id="hac">{t("varieties.hac.name")}</h2>
+  <p>{t("varieties.hac.text")}</p>
+
+  <h2>{t("varieties.sourceTitle")}</h2>
+  <p>
+    {t("varieties.source")}{" "}
+    <a href={HANDBOOK_URL} lang="en">J. Sheyholislami, G. Haig, H. Khezri, S. Akin, E. Öpengin (eds.), <em>The Oxford Handbook of Kurdish Linguistics</em>, Oxford University Press, 2026</a>.
+  </p>
+  <p>{t("varieties.licence")} <a dir="ltr" href="https://github.com/kanilabs/Zimanyar/blob/main/assets/maps/README.md">assets/maps</a></p>
+  <ul>
+    <li><a href={linkTo(lang, "sorani-verbs/")}>{t("soraniVerbs.title")}</a></li>
+    <li><a href={linkTo(lang, "docs/user/checker/#language-detection")}>{t("varieties.lidLink")}</a></li>
+  </ul>
+</SitePage>

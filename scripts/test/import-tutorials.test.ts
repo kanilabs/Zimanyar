@@ -1,3 +1,5 @@
+import { mkdirSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import {
   blocksOf,
@@ -6,9 +8,12 @@ import {
   escapeForMdx,
   renderPage,
   rewriteLinks,
+  supplementOf,
   targetOf,
   withoutDashes,
+  withSupplement,
 } from "../content/import-zimankit-tutorials.js";
+import { tempFile } from "./helpers.js";
 
 const EM = String.fromCodePoint(0x2014);
 const EN = String.fromCodePoint(0x2013);
@@ -180,5 +185,34 @@ describe("a page", () => {
     expect(body).toContain("Text &#123;here&#125;.");
     expect(body).toContain('<VerbTable lang="kmr" verb="kirin" cells="past" />');
     expect(body).not.toContain("generated");
+  });
+});
+
+describe("supplements", () => {
+  it("reads a page's supplement, and nothing when there is none", () => {
+    const dir = join(tempFile("x", ""), "..", "supplements");
+    mkdirSync(join(dir, "kmr"), { recursive: true });
+    writeFileSync(join(dir, "kmr", "04-consonants.mdx"), "\n## More\n\nText.\n");
+    expect(supplementOf("kmr", "04-consonants", dir)).toBe("## More\n\nText.");
+    expect(supplementOf("ckb", "04-consonants", dir)).toBe("");
+  });
+
+  it("goes before the practice or the summary", () => {
+    expect(withSupplement("x\n\n## Practice\n\np\n\n## Summary\n", "## More")).toBe(
+      "x\n\n## More\n\n## Practice\n\np\n\n## Summary\n",
+    );
+    expect(withSupplement("## A\n\nx\n\n## Summary\n\ny\n", "## More")).toBe(
+      "## A\n\nx\n\n## More\n\n## Summary\n\ny\n",
+    );
+  });
+
+  it("goes at the end of a page with no summary, and changes nothing when empty", () => {
+    expect(withSupplement("## A\n\nx\n", "## More")).toBe("## A\n\nx\n\n## More");
+    expect(withSupplement("## A\n", "")).toBe("## A\n");
+  });
+
+  it("are kept in the repository for every page they name", () => {
+    expect(supplementOf("ckb", "06-pronouns-and-to-be")).toContain("هەین");
+    expect(supplementOf("kmr", "04-consonants")).toContain("ṛ");
   });
 });

@@ -42,6 +42,12 @@ const paths = [
     }
   </div>
 
+  <h2>{t("learn.backgroundTitle")}</h2>
+  <ul>
+    <li><a href={linkTo(lang, "varieties/")}>{t("varieties.title")}</a>: {t("varieties.description")}</li>
+    <li><a href={linkTo(lang, "sorani-verbs/")}>{t("soraniVerbs.title")}</a>: {t("soraniVerbs.description")}</li>
+  </ul>
+
   <h2>{t("learn.levelsTitle")}</h2>
   <div class="zy-cards not-content">
     {levels.map(([title, text]) => <div class="zy-card"><h3>{title}</h3><p>{text}</p></div>)}

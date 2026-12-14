@@ -6,9 +6,11 @@ import { lower, normalizeWord } from "./orthography.js";
 const vowels = new Map(Object.entries(KMR_PHON_VOWELS));
 const consonants = new Map(Object.entries(KMR_PHON_CONSONANTS));
 const aspirable = new Set(KMR_PHON_ASPIRABLE);
+/** The emphatic dotted letters of dialect transcription; narrow mode marks them pharyngealised: [tˤ]. */
+const EMPHATIC = new Set(["ṭ", "ṣ", "ẓ"]);
 
 export interface KmrG2POptions {
-  /** Aspiration, ŋ before velars, and ɫ for ll. */
+  /** Aspiration, ŋ before velars, ɫ for ll, and [tˤ sˤ zˤ] for the emphatic ṭ ṣ ẓ. */
   narrow?: boolean;
   /** Render the short i of a final closed syllable as a reduced vowel: dîtin. */
   reducedSuffixI?: boolean;
@@ -61,7 +63,10 @@ export function segments(word: string, options: KmrG2POptions = {}, normalized =
     const vowel = vowels.get(character);
     const consonant = consonants.get(character);
     if (vowel !== undefined) draft.push([vowel, "V"]);
-    else if (consonant !== undefined) draft.push([character === "r" && i === 0 ? "r" : consonant, "C"]);
+    else if (consonant !== undefined) {
+      const symbol = character === "r" && i === 0 ? "r" : consonant;
+      draft.push([narrow && EMPHATIC.has(character) ? `${symbol}ˤ` : symbol, "C"]);
+    }
     i++;
   }
   // The reduced suffix vowel: the last vowel is short i, in a closed final syllable.
