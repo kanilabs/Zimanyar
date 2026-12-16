@@ -11,12 +11,15 @@ describe("staleLines", () => {
     "The desktop app is being built.",
     "https://img.shields.io/badge/status-in%20development-febd11",
     "https://0xdolan.github.io/Zimanyar/",
+    "https://github.com/0xdolan/Zimanyar/issues",
   ])("flags %s", (line) => {
     expect(staleLines("README.md", `fine\n${line}`)).toEqual([expect.stringMatching(/^README\.md:2: /)]);
   });
 
   it.each([
     "https://github.com/kanilabs/Zimanyar/releases/latest",
+    "sudo add-apt-repository ppa:0xdolan/zimanyar",
+    "https://launchpad.net/~0xdolan/+archive/ubuntu/zimanyar",
     "npm install -g ./zimanyar-X.Y.Z.tgz",
     "## Limitations zimankit 0.7.0 removed",
     "The packages CI built for 0.1.0 passed on Debian 12.",

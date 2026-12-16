@@ -23,7 +23,7 @@ const STALE: [RegExp, string][] = [
     /\bno release yet\b|\bonce \d+\.\d+\.\d+ is out\b|\bstatus-in%20development\b|\bcoming soon\b|\b(is|are) being built\b|\bnothing can be downloaded\b|\bnot (yet )?(been )?(released|published) yet\b|\barrives? with the phases?\b/i,
     "describes a time before the release",
   ],
-  [/0xdolan\.github\.io\/Zimanyar|github\.com\/0xdolan\/Zimanyar/i, "uses the project's old address"],
+  [/\b0xdolan\S{0,10}\/Zimanyar/, "uses the project's old address"],
 ];
 
 /** Problems in the wording of one file, each with its line. */
