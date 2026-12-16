@@ -30,6 +30,7 @@ Shellcheck, actionlint, ruff and git-cliff come from the uv dev group, so you do
 12. **Rules need evidence.** A new checking rule needs metadata in three languages, at least 20 tests, two wrong and right examples, a lesson link and gold corpus entries.
 13. **Figures from other works.** Maps and figures, such as those from *The Oxford Handbook of Kurdish Linguistics* in `assets/maps/` and `assets/figures/`, are used unmodified, with their credit and licence in the folder's README and under the image, and on the website only. `scripts/test/handbook-images.test.ts` checks it.
 14. **Lessons.** `packages/content/lessons` is generated from zimankit's tutorials by `make lessons`. Do not edit it by hand: Zimanyar's own additions go in [packages/content/supplements](packages/content/supplements/README.md), and every new example must pass the checker.
+15. **Docs stay current.** A change updates every page that describes what it changes, in the same pull request: the README, `docs/dev/`, the website's guides and pages, and their strings in three languages. Never write the product's version or "soon" in them; link to the latest release instead. `make check-docs` enforces what a script can.
 
 ## Pull requests
 

@@ -18,7 +18,7 @@ You will be credited in the release notes unless you ask not to be.
 
 ## Supported versions
 
-Zimanyar has no release yet. Once 1.0.0 is out, the latest minor version receives security fixes.
+The latest minor version receives security fixes, as a patch release. The [latest release](https://github.com/kanilabs/Zimanyar/releases/latest) is the one to use.
 
 ## What is checked on every change
 

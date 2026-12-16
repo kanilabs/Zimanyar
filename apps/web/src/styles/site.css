@@ -268,15 +268,6 @@ a.zy-button-quiet {
   overflow-x: auto;
 }
 
-.zy-status {
-  display: inline-block;
-  font-size: 0.8125rem;
-  border-radius: 9999px;
-  padding: 0.0625rem 0.625rem;
-  background: var(--warning-soft);
-  color: var(--warning);
-}
-
 .zy-rule-row[hidden] {
   display: none;
 }

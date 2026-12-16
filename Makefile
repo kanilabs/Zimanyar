@@ -6,7 +6,7 @@ SHELL := bash
 SHELL_SCRIPTS := $(shell git ls-files --cached --others --exclude-standard '*.sh')
 
 .PHONY: help setup lint test coverage typecheck build format \
-	biome check-dashes check-spelling check-i18n check-rules check-contrast check-tokens shellcheck actionlint ruff knip check-imports licenses \
+	biome check-dashes check-spelling check-i18n check-rules check-contrast check-tokens check-docs check-links shellcheck actionlint ruff knip check-imports licenses \
 	attribution deps data bench lessons e2e extension-lint desktop-docker desktop-smoke cli cli-sea cli-deb cli-tarball cli-smoke ppa release release-sign screenshots check-i18n corpus rules check-rules skills tokens logo icons marketing brand check-brand
 
 help:
@@ -58,7 +58,7 @@ skills:
 	$(SKILLS) shadcn/ui -s shadcn
 	$(SKILLS) nextlevelbuilder/ui-ux-pro-max-skill -s ui-ux-pro-max
 
-lint: biome typecheck check-dashes check-spelling check-contrast check-tokens check-rules check-i18n shellcheck actionlint ruff knip check-imports
+lint: biome typecheck check-dashes check-spelling check-contrast check-tokens check-rules check-i18n shellcheck actionlint ruff knip check-imports check-docs
 
 test:
 	pnpm exec turbo run test
@@ -158,6 +158,14 @@ check-dashes:
 
 check-spelling:
 	pnpm exec tsx scripts/checks/check-kurdish-spelling.ts
+
+# Wording, versions, links and counts in the docs and on the website that a release has left behind.
+check-docs:
+	pnpm exec tsx scripts/checks/check-docs.ts
+
+# The same files' web addresses. Uses the network, so it is a release step and not part of make lint.
+check-links:
+	pnpm exec tsx scripts/checks/check-docs.ts --online
 
 check-contrast:
 	pnpm exec tsx scripts/checks/check-contrast.ts
