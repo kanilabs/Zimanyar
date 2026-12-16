@@ -34,6 +34,11 @@
     <binary>zimanyar-desktop</binary>
   </provides>
   <releases>
+    <release version="1.4.1" date="2026-12-16">
+      <description>
+        <p>The website links to the stores and the PPA, with a new installation guide.</p>
+      </description>
+    </release>
     <release version="1.4.0" date="2026-12-14">
       <description>
         <p>Updates to zimankit 0.7.1 and adds pages on the Kurdish varieties and on how Sorani verbs are built.</p>
