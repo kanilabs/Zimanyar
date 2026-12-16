@@ -16,6 +16,8 @@ make e2e                              # build it and test it in a browser
 | `src/content/docs/docs/` | the guides, in English |
 | `packages/content/lessons/` | the courses, read through the `glob` loader in `src/content.config.ts` |
 
+The addresses of the stores, the PPA and the latest release are in `src/lib/channels.ts`. The pages name no version, so a release does not make them stale.
+
 English is at the root, and Sorani and Kurmanji under `/ckb/` and `/kmr/`. A page that exists only in English is shown in those with a note saying so, in Starlight's way.
 
 Courses live at `/learn/sorani/` and `/learn/kurmanji/`, not under their language codes: Astro takes a locale code anywhere in a path for the interface language, which gave English lesson pages Sorani menus.

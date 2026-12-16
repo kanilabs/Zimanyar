@@ -3,7 +3,8 @@
 Offline grammar checker and teacher for Kurdish (Sorani and Kurmanji), for the command line and for continuous integration.
 
 ```sh
-npm install -g zimanyar
+# the .tgz from https://github.com/kanilabs/Zimanyar/releases/latest
+npm install -g ./zimanyar-X.Y.Z.tgz
 
 zimanyar check --lang kmr --format json README.ku.md   # exit code 1 when errors are found
 zimanyar check --format sarif docs/*.md > zimanyar.sarif

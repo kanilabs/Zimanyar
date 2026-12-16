@@ -18,6 +18,8 @@ description: Cut a Zimanyar release with git flow (release/X.Y.Z from develop in
    (`make release V=X.Y.Z` does this with `scripts/release/bump-version.ts`; see `RELEASING.md`). The data version is separate.
 3. `uv run git-cliff --tag vX.Y.Z -o CHANGELOG.md`; read it and fix wording by hand if needed.
 4. `make screenshots marketing`; look at every changed image.
+   Then go through "Docs and links" in `RELEASING.md`: `make check-links`, and every changelog entry
+   against the README, `docs/dev/`, the website's guides, pages and strings, and the store text.
 5. Full test suite; commit `chore(release): X.Y.Z` with the maintainer's identity only.
 6. Push the branch, open a pull request into `main`, merge only when every check is green.
 7. Tag `vX.Y.Z` on `main` (annotated, signed by the maintainer), push the tag. The release
@@ -26,6 +28,7 @@ description: Cut a Zimanyar release with git flow (release/X.Y.Z from develop in
 9. Merge `main` back into `develop` through a pull request from `main` (`develop` is protected),
    using **Rebase and merge** (`gh pr merge --rebase`), never a merge commit, so `develop` ends
    on `main`'s commit and neither branch is ahead.
+10. Do the "After publishing" part of "Docs and links" and report what could not be checked.
 
 ## Artefact checklist
 

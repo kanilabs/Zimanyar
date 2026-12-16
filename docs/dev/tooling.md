@@ -7,7 +7,7 @@ pnpm workspaces with Turborepo. Node 22 or newer (`.nvmrc`), pnpm from the `pack
 | path | content |
 | --- | --- |
 | `packages/config` | shared `tsconfig.base.json` (strict, `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`), Vitest preset and design tokens |
-| `packages/*` | libraries: `core`, `rules`, `checker`, `data`, `ui`, ... as they are built |
+| `packages/*` | libraries: `core`, `rules`, `checker`, `data`, `ui`, ... |
 | `apps/*` | web, extension, desktop, cli, lsp |
 | `scripts` | the `@zimanyar/scripts` workspace: repository checks, release and brand scripts, and their tests |
 
@@ -18,7 +18,9 @@ The repository root is also a [uv](https://docs.astral.sh/uv/) project (`pyproje
 | target | does |
 | --- | --- |
 | `make setup` | `pnpm install --frozen-lockfile`, `uv sync --frozen`, installs the git hooks |
-| `make lint` | Biome, TypeScript, dashes, Kurdish spelling, contrast, tokens in sync, shellcheck, actionlint, ruff, knip, imports |
+| `make lint` | Biome, TypeScript, dashes, Kurdish spelling, contrast, tokens in sync, shellcheck, actionlint, ruff, knip, imports, docs |
+| `make check-docs` | versions, wording, links and counts in the docs and on the website that a release left behind; part of `make lint` |
+| `make check-links` | requests every web address in the same files; uses the network |
 | `make test` / `make coverage` | Vitest in every workspace, through Turborepo |
 | `make build` | builds every package and app |
 | `make tokens` | writes `packages/config/tokens.css` from the design tokens |
@@ -46,6 +48,7 @@ The repository root is also a [uv](https://docs.astral.sh/uv/) project (`pyproje
 | `scripts/checks/check-contrast.ts` | design token colour pairs below WCAG 2.2 AA, in either theme |
 | `scripts/brand/compare-renders.sh` | rendered images that differ from the committed ones beyond a small tolerance, generated SVGs that differ at all |
 | `scripts/checks/check-imports.ts` | circular imports, and a package importing from a higher layer |
+| `scripts/checks/check-docs.ts` | hard-coded product versions, pre-release wording, old addresses, broken relative links and wrong counts in the docs (a line with `check-docs: allow` is skipped) |
 | `scripts/checks/check-licenses.ts` | production dependencies with licences that cannot be combined with GPL-3.0 |
 | `scripts/release/verify-attribution.sh` | commit messages that credit an AI assistant or a bot |
 | `scripts/release/verify-contributors.sh` | commits by anyone not in `.github/allowed-authors.txt`, and Dependabot or Renovate configuration |

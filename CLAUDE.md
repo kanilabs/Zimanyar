@@ -25,6 +25,16 @@ Read `PRD.md` first. It is the specification; implement it phase by phase (secti
 - Verify UI changes with Playwright screenshots (`make screenshots`), never in the user's own browser profile. When a change alters anything a screenshot shows, regenerate, look at every changed image and commit them with the change.
 - Account and deployment setup (store accounts, signing keys, repository secrets) is never documented in the repository; local notes live in `private/`, which git ignores.
 
+## Keeping the docs current
+
+A change is not finished while a page still describes the state before it. In the same pull request, update every place that mentions what changed:
+
+- `README.md`, `SECURITY.md`, `RELEASING.md`, `CONTRIBUTING.md`, `apps/cli/README.md` and `docs/dev/`.
+- The website: the guides in `apps/web/src/content/docs/`, the pages in `apps/web/src/pages/`, and their strings in all three catalogues. Download addresses live in `apps/web/src/lib/channels.ts`.
+- The store text in `packages/content/marketing/`, the AppStream metadata and the man pages, when a feature they describe changes.
+
+Never write the product's version or a promise about a future release in them: link to `releases/latest` or the changelog, which stay right by themselves. List a channel only once its public page works. `make check-docs` (part of `make lint`) rejects hard-coded versions, pre-release wording, old addresses, broken relative links and wrong counts; `make check-links` requests every web address. Neither can judge prose, or the Sorani and Kurmanji strings, so read those yourself. Around a release, follow "Docs and links" in `RELEASING.md`.
+
 ## Git flow
 
 - `main` is the default and release branch; `develop` is the integration branch. Work on `feature/NAME` from `develop`, open a pull request into `develop`.
