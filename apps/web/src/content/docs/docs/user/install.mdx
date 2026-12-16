@@ -1,0 +1,45 @@
+---
+title: Installing
+description: Get Zimanyar for your browser, Linux, the terminal and your code editor.
+sidebar:
+  order: 0
+---
+
+The [checker on this site](../../../check/) needs no installation. The links below always lead to the newest version, and the [changelog](../../../changelog/) says what changed in it. A store or the PPA can be a few days behind a new release while it is reviewed or built.
+
+## Browser extension
+
+- Chrome, Edge and Brave: [Chrome Web Store](https://chromewebstore.google.com/detail/zimanyar/ohhlcklpkmmiedpjolbbloeanclpdoco)
+- Firefox: [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/zimanyar/)
+
+The extension runs only on the sites you turn it on for.
+
+## Linux desktop app
+
+On Ubuntu 24.04 or later, the [PPA](https://launchpad.net/~0xdolan/+archive/ubuntu/zimanyar) also brings updates:
+
+```sh
+sudo add-apt-repository ppa:0xdolan/zimanyar
+sudo apt install zimanyar
+```
+
+For other systems, download the `.deb`, `.rpm` or AppImage for your processor from the [latest release](https://github.com/kanilabs/Zimanyar/releases/latest).
+
+## Command line and language server
+
+Both come in one package. On Ubuntu, with the PPA above added:
+
+```sh
+sudo apt install zimanyar-cli
+```
+
+The [latest release](https://github.com/kanilabs/Zimanyar/releases/latest) also has a `.deb`, a `.tar.gz` with a single executable, and a `.tgz` that `npm install -g` accepts as a file.
+
+## Checking a download
+
+Every release has `SHA256SUMS` and the maintainer's signature over it. In the folder of the download:
+
+```sh
+sha256sum --check --ignore-missing SHA256SUMS
+gpg --verify SHA256SUMS.sig SHA256SUMS
+```

@@ -7,7 +7,7 @@
 
 زمانیار · Zimanyar · *language helper* in Kurdish
 
-[![Status: in development](https://img.shields.io/badge/status-in%20development-febd11)](#status)
+[![Latest release](https://img.shields.io/github/v/release/kanilabs/Zimanyar?label=release&color=febd11)](https://github.com/kanilabs/Zimanyar/releases/latest)
 [![Sorani and Kurmanji](https://img.shields.io/badge/languages-Sorani%20%C2%B7%20Kurmanji-1d4a2e)](#what-it-checks)
 [![Offline](https://img.shields.io/badge/checking-100%25%20offline-1d4a2e)](#private-by-design)
 [![Built on zimankit](https://img.shields.io/badge/built%20on-zimankit-4a86cf)](https://github.com/kanilabs/zimankit)
@@ -24,7 +24,7 @@ The name joins *ziman*, language, and *yar*, friend and helper; the logo joins t
 
 ## Status
 
-Zimanyar **1.0.0** is out. The browser extension, the Linux desktop app, the command line and the language server are on the [releases page](https://github.com/kanilabs/Zimanyar/releases), with checksums, a signature and build provenance for every file (see [RELEASING.md](RELEASING.md)); the Chrome Web Store and Firefox Add-ons listings follow once the stores have reviewed them. The interface in every image here is a real screenshot of the built apps, taken by Playwright (`make screenshots`).
+Zimanyar is released and maintained. Install the extension from the [Chrome Web Store](https://chromewebstore.google.com/detail/zimanyar/ohhlcklpkmmiedpjolbbloeanclpdoco) or [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/zimanyar/), and the Linux desktop app and the command line from the [Ubuntu PPA](https://launchpad.net/~0xdolan/+archive/ubuntu/zimanyar) or the [latest release](https://github.com/kanilabs/Zimanyar/releases/latest), which has checksums, a signature and build provenance for every file (see [RELEASING.md](RELEASING.md)). The [installation guide](https://kanilabs.github.io/Zimanyar/docs/user/install/) covers each one, and the [changelog](CHANGELOG.md) lists what every version changed. The interface in every image here is a real screenshot of the built apps, taken by Playwright (`make screenshots`).
 
 ## Features
 
@@ -32,7 +32,7 @@ Zimanyar **1.0.0** is out. The browser extension, the Linux desktop app, the com
 - **Explains why, not just what.** Every finding says what is wrong and why, gives the correct form with its pronunciation in IPA, and shows wrong and right examples.
 - **Teaches the rule.** Every finding links to the lesson that teaches it: 46 lessons, 23 for each variety, from the alphabet to ergativity.
 - **Fixes legacy text.** Arabic and Persian letters typed for Kurdish ones (ك ي ة, ه for ە), missing marks (ڕ ڵ ێ ۆ), and Turkish letters in Kurmanji (ı İ ğ) are found and fixed, safely and in bulk.
-- **Autocomplete that knows Kurdish.** Suggestions come from an 830 000-form lexicon with full verb paradigms, ranked by frequency, with helpers for ê î û ş ç.
+- **Autocomplete that knows Kurdish.** Suggestions come from an 880 000-form lexicon with full verb paradigms, ranked by frequency, with helpers for ê î û ş ç.
 - **Knows what is not Sorani or Kurmanji.** Zazaki, Gorani, Persian, Arabic, Turkish and English text is recognised and left alone.
 - **Three interface languages.** English, کوردی سۆرانی and Kurmancî, with full right-to-left layout.
 - **Private by design.** No text ever leaves your device. The checker makes no network requests, and a test fails the build if it ever does.
@@ -76,12 +76,12 @@ All surfaces share one engine, one rule set and one interface.
 
 | Surface | What you get | Channel |
 | --- | --- | --- |
-| Chrome, Edge, Brave | in-page checking, popup, settings, side panel | Chrome Web Store |
-| Firefox | in-page checking, popup, settings, sidebar | Firefox Add-ons |
-| Safari | the same extension, not tested | Xcode project in the GitHub releases |
-| Linux desktop | editor, lessons, tools; a global shortcut checks the clipboard | `.deb`, `.rpm`, AppImage, Ubuntu PPA |
-| Command line | `zimanyar check`, with text, JSON and SARIF output for CI, and the word tools and lessons | npm, `.deb`, a single executable |
-| Editors | diagnostics, quick fixes, hovers and completion over LSP | `zimanyar-lsp` |
+| Chrome, Edge, Brave | in-page checking, popup, settings, side panel | [Chrome Web Store](https://chromewebstore.google.com/detail/zimanyar/ohhlcklpkmmiedpjolbbloeanclpdoco) |
+| Firefox | in-page checking, popup, settings, sidebar | [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/zimanyar/) |
+| Safari | the same extension, not tested | Xcode project in the [latest release](https://github.com/kanilabs/Zimanyar/releases/latest) |
+| Linux desktop | editor, lessons, tools; a global shortcut checks the clipboard | [Ubuntu PPA](https://launchpad.net/~0xdolan/+archive/ubuntu/zimanyar); `.deb`, `.rpm` and AppImage in the [latest release](https://github.com/kanilabs/Zimanyar/releases/latest) |
+| Command line | `zimanyar check`, with text, JSON and SARIF output for CI, and the word tools and lessons | [Ubuntu PPA](https://launchpad.net/~0xdolan/+archive/ubuntu/zimanyar); `.deb`, a single executable and an npm package file in the [latest release](https://github.com/kanilabs/Zimanyar/releases/latest) |
+| Editors | diagnostics, quick fixes, hovers and completion over LSP | `zimanyar-lsp`, included with the command line |
 | Web | a live checker, the lessons and the rule catalogue | <https://kanilabs.github.io/Zimanyar/> |
 
 The extension asks for the fewest permissions it can: it runs only on the sites you turn it on for, and never loads remote code.

@@ -12,7 +12,7 @@ version in `packages/data/VERSION` is separate and changes only with the lexicon
    both Debian changelogs, the AppStream release list, `pyproject.toml`, `uv.lock`), writes
    `CHANGELOG.md` with git-cliff, runs `make screenshots marketing` and `make lint test`, and
    commits `chore(release): X.Y.Z`. `NOTE` goes into the Debian and AppStream entries.
-3. **Review.** Read the new `CHANGELOG.md` section and fix its wording by hand where needed;
+3. **Review.** Go through "Docs and links" below. Read the new `CHANGELOG.md` section and fix its wording by hand where needed;
    look at every changed image. Amend the release commit with any fixes.
 4. **Pull request into `main`.** Push `release/X.Y.Z` and open a pull request into `main`.
    Merge it with a merge commit only when every check is green.
@@ -47,6 +47,28 @@ version in `packages/data/VERSION` is separate and changes only with the lexicon
 
 A pull request that changes `release.yml`, `scripts/release/`, `packaging/` or `debian/` runs the
 same builds as a rehearsal, publishes nothing and keeps the files as an artefact for three days.
+
+## Docs and links
+
+The website is deployed from `main`, so what is wrong in the release branch stays public until the
+next release. `make lint` runs `make check-docs`, which rejects hard-coded versions, pre-release
+wording, old addresses, broken relative links and wrong counts. The rest needs a person.
+
+Before the pull request into `main`:
+
+- Run `make check-links` and fix every address it reports. Only a page of the website that is new in
+  this release may answer 404 until `main` is deployed; check it again afterwards.
+- For each entry of the new changelog section, check that the README, `docs/dev/`, the website's
+  guides and pages and the store listing text describe it, in all three interface languages.
+
+After publishing:
+
+- Open the website's download page and follow every button.
+- Once the stores and the PPA have the new version, check their pages: the description, the
+  homepage, support and privacy addresses, and the screenshots.
+- Check the repository's description, website address and topics on GitHub.
+- A channel that opened or closed changes `apps/web/src/lib/channels.ts`, the README and the
+  website's installation guide together.
 
 ## Artefacts
 

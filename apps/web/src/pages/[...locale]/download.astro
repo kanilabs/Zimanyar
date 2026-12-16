@@ -1,29 +1,37 @@
 ---
 import { createT, type UiLang } from "@zimanyar/i18n";
 import SitePage from "../../components/SitePage.astro";
+import { CHANNELS } from "../../lib/channels";
 import { linkTo, localePaths } from "../../lib/site";
 
 export const getStaticPaths = localePaths;
 const lang = Astro.props.lang as UiLang;
 const t = createT(lang);
+const release = [t("download.release"), CHANNELS.release] as const;
 const items = [
-  [t("download.web"), t("download.webText"), t("download.ready")],
-  [t("download.chrome"), t("download.extensionText"), t("download.soon")],
-  [t("download.firefox"), t("download.extensionText"), t("download.soon")],
-  [t("download.safari"), t("download.safariText"), t("download.soon")],
-  [t("download.linux"), t("download.linuxText"), t("download.soon")],
-  [t("download.cli"), t("download.cliText"), t("download.soon")],
-  [t("download.lsp"), t("download.lspText"), t("download.soon")],
-];
+  [t("download.web"), t("download.webText"), [[t("home.tryChecker"), linkTo(lang, "check/")]]],
+  [t("download.chrome"), t("download.extensionText"), [[t("download.addChrome"), CHANNELS.chrome]]],
+  [t("download.firefox"), t("download.extensionText"), [[t("download.addFirefox"), CHANNELS.firefox]]],
+  [t("download.linux"), t("download.linuxText"), [release, [t("download.ppa"), CHANNELS.ppa]]],
+  [t("download.cli"), t("download.cliText"), [release, [t("download.ppa"), CHANNELS.ppa]]],
+  [t("download.lsp"), t("download.lspText"), [release]],
+  [t("download.safari"), t("download.safariText"), [release]],
+] as const;
 ---
 
 <SitePage title={t("download.title")} description={t("download.description")}>
   <p class="zy-lead">{t("download.lead")}</p>
   <div class="zy-cards not-content">
-    {items.map(([name, text, status]) => <div class="zy-card"><h3>{name}</h3><p>{text}</p><p><span class="zy-status">{status}</span></p></div>)}
+    {items.map(([name, text, links]) => (
+      <div class="zy-card">
+        <h3>{name}</h3>
+        <p>{text}</p>
+        <div class="zy-actions">{links.map(([label, href]) => <a class="zy-button zy-button-quiet" href={href}>{label}</a>)}</div>
+      </div>
+    ))}
   </div>
   <div class="zy-actions not-content">
-    <a class="zy-button" href={linkTo(lang, "check/")}>{t("home.tryChecker")}</a>
-    <a class="zy-button zy-button-quiet" href="https://github.com/kanilabs/Zimanyar">{t("download.source")}</a>
+    <a class="zy-button" href={linkTo(lang, "docs/user/install/")}>{t("download.guide")}</a>
+    <a class="zy-button zy-button-quiet" href={CHANNELS.source}>{t("download.source")}</a>
   </div>
 </SitePage>

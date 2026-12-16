@@ -4,6 +4,17 @@ All notable changes to Zimanyar are listed here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [1.4.1] - 2026-12-16
+
+### Fixed
+
+- **deps:** Update semver to 7.8.6 for GHSA-rfgr-cjwv-66j6
+- **checks:** Match the old project address without naming a host
+
+### Documentation
+
+- Bring the README, website and guides up to date and keep them so
+
 ## [1.4.0] - 2026-12-14
 
 ### Added

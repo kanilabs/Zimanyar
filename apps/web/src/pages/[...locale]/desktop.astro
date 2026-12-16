@@ -1,6 +1,7 @@
 ---
 import { createT, type UiLang } from "@zimanyar/i18n";
 import SitePage from "../../components/SitePage.astro";
+import { CHANNELS } from "../../lib/channels";
 import { linkTo, localePaths } from "../../lib/site";
 
 export const getStaticPaths = localePaths;
@@ -15,7 +16,6 @@ const features = [
 ---
 
 <SitePage title={t("desktop.title")} description={t("desktop.description")}>
-  <p><span class="zy-status">{t("download.soon")}</span></p>
   <p class="zy-lead">{t("desktop.lead")}</p>
   <div class="zy-cards not-content">
     {features.map(([title, text]) => <div class="zy-card"><h3>{title}</h3><p>{text}</p></div>)}
@@ -23,6 +23,8 @@ const features = [
   <h2>{t("desktop.installTitle")}</h2>
   <p>{t("desktop.installText")}</p>
   <div class="zy-actions not-content">
-    <a class="zy-button" href={linkTo(lang, "check/")}>{t("home.tryChecker")}</a>
+    <a class="zy-button" href={CHANNELS.release}>{t("download.release")}</a>
+    <a class="zy-button zy-button-quiet" href={CHANNELS.ppa}>{t("download.ppa")}</a>
+    <a class="zy-button zy-button-quiet" href={linkTo(lang, "docs/user/install/")}>{t("download.guide")}</a>
   </div>
 </SitePage>
