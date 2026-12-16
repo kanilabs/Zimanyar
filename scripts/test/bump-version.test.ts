@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { bump, debianDate, FIXED_FILES, main, type Release } from "../release/bump-version.js";
+import { bump, debianBullet, debianDate, FIXED_FILES, main, type Release } from "../release/bump-version.js";
 
 const release: Release = {
   version: "1.0.0",
@@ -128,5 +128,24 @@ describe("bump-version main", () => {
     expect(code).toBe(1);
     expect(written).toEqual({});
     expect(error).toHaveBeenCalledWith("pyproject.toml: no version found");
+  });
+});
+
+describe("debianBullet", () => {
+  it("keeps a short note on one line", () => {
+    expect(debianBullet("Version 1.0.0.")).toEqual(["  * Version 1.0.0."]);
+  });
+
+  it("wraps a long note at 80 columns with a hanging indent", () => {
+    const lines = debianBullet(
+      "Updates to zimankit 0.7.1 and adds pages on the Kurdish varieties and on how Sorani verbs are built.",
+    );
+    expect(lines.length).toBeGreaterThan(1);
+    expect(lines.every((line) => line.length <= 80)).toBe(true);
+    expect(lines[0]?.startsWith("  * Updates")).toBe(true);
+    expect(lines.slice(1).every((line) => /^ {4}\S/.test(line))).toBe(true);
+    expect(lines.map((line) => line.trim()).join(" ")).toBe(
+      "* Updates to zimankit 0.7.1 and adds pages on the Kurdish varieties and on how Sorani verbs are built.",
+    );
   });
 });
