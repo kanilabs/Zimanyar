@@ -20,7 +20,7 @@ git fetch --quiet origin
 make test
 git switch -c "release/$version"
 pnpm exec tsx scripts/release/bump-version.ts "$version" "$note"
-uv run --frozen git-cliff --tag "v$version" -o CHANGELOG.md
+scripts/release/changelog.sh "$version"
 scripts/release/release-notes.sh "$version" > /dev/null
 make screenshots marketing
 make lint test

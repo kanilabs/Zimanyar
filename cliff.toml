@@ -1,5 +1,5 @@
 # git-cliff configuration: CHANGELOG.md in Keep a Changelog style from Conventional Commits.
-# Run by the maintainer during a release (uv run git-cliff --tag vX.Y.Z -o CHANGELOG.md).
+# Run by the maintainer during a release (scripts/release/changelog.sh X.Y.Z).
 
 [changelog]
 header = """

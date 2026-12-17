@@ -16,7 +16,8 @@ description: Cut a Zimanyar release with git flow (release/X.Y.Z from develop in
 2. Bump the shared version everywhere: every `package.json`, the WXT manifest, `tauri.conf.json`,
    `debian/changelog`, `pyproject.toml`, the AppStream release list
    (`make release V=X.Y.Z` does this with `scripts/release/bump-version.ts`; see `RELEASING.md`). The data version is separate.
-3. `uv run git-cliff --tag vX.Y.Z -o CHANGELOG.md`; read it and fix wording by hand if needed.
+3. `scripts/release/changelog.sh X.Y.Z` adds the new section and leaves the older ones as edited;
+   read it and fix wording by hand if needed. Never regenerate the whole file.
 4. `make screenshots marketing`; look at every changed image.
    Then go through "Docs and links" in `RELEASING.md`: `make check-links`, and every changelog entry
    against the README, `docs/dev/`, the website's guides, pages and strings, and the store text.
