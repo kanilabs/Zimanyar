@@ -10,8 +10,9 @@ version in `packages/data/VERSION` is separate and changes only with the lexicon
    `release/X.Y.Z`, sets the version everywhere with `scripts/release/bump-version.ts` (every
    `package.json`, the WXT manifest through it, `Cargo.toml`, `Cargo.lock`, `tauri.conf.json`,
    both Debian changelogs, the AppStream release list, `pyproject.toml`, `uv.lock`), writes
-   `CHANGELOG.md` with git-cliff, runs `make screenshots marketing` and `make lint test`, and
-   commits `chore(release): X.Y.Z`. `NOTE` goes into the Debian and AppStream entries.
+   the new section of `CHANGELOG.md` with `scripts/release/changelog.sh` (older sections stay as
+   they were edited), runs `make screenshots marketing` and `make lint test`, and commits
+   `chore(release): X.Y.Z`. `NOTE` goes into the Debian and AppStream entries.
 3. **Review.** Go through "Docs and links" below. Read the new `CHANGELOG.md` section and fix its wording by hand where needed;
    look at every changed image. Amend the release commit with any fixes.
 4. **Pull request into `main`.** Push `release/X.Y.Z` and open a pull request into `main`.
@@ -92,7 +93,7 @@ Check a download with `sha256sum --check --ignore-missing SHA256SUMS`,
 
 Branch `hotfix/X.Y.Z` from `main`, fix, set the version with
 `pnpm exec tsx scripts/release/bump-version.ts X.Y.Z "One sentence."`, write the changelog with
-`uv run git-cliff --tag vX.Y.Z -o CHANGELOG.md`, open a pull request into `main` and continue at
+`scripts/release/changelog.sh X.Y.Z`, open a pull request into `main` and continue at
 step 5. Merge `main` into `develop` afterwards with a merge commit, as in step 8.
 
 ## Never
