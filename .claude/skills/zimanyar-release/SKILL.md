@@ -26,8 +26,8 @@ description: Cut a Zimanyar release with git flow (release/X.Y.Z from develop in
    workflow builds the artefacts into a draft release.
 8. `make release-sign V=X.Y.Z`: checks the assets, signs `SHA256SUMS` and publishes the draft.
 9. Merge `main` back into `develop` through a pull request from `main` (`develop` is protected),
-   using **Rebase and merge** (`gh pr merge --rebase`), never a merge commit, so `develop` ends
-   on `main`'s commit and neither branch is ahead.
+   using a **merge commit** (`gh pr merge --merge`), never a rebase or a squash: those copy the
+   release commits under new hashes, and the next version bump then conflicts with `main`.
 10. Do the "After publishing" part of "Docs and links" and report what could not be checked.
 
 ## Artefact checklist
